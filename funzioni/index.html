@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="carica-build" content="970">
+<meta name="carica-revisione" content="1673a4652c8e74e1">
+<meta name="description" content="Come usare Carica su iPhone e Apple Watch. Cerca una misura, un gesto, uno sport o un comando della mappa.">
+<title>Carica · Guida alle funzioni</title>
+<style>
+:root{color-scheme:light dark;--paper:#fbfcff;--surface:#fff;--ink:#111f39;--soft:#50647c;--line:#dce4ef;--accent:#115cbb;--pale:#eaf3ff;--tip:#e9f7f2;--sea:#0d6155;--shadow:0 6px 20px #09284a09;--focus:#1072e6}
+@media(prefers-color-scheme:dark){:root{--paper:#0e1726;--surface:#162236;--ink:#ebf3ff;--soft:#afc1d9;--line:#30425b;--accent:#90c7ff;--pale:#203752;--tip:#13362f;--sea:#89e1c4;--shadow:none;--focus:#82bdff}}
+*{box-sizing:border-box}html{scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}button,input{font:inherit;color:inherit}
+button{border:none;background:none;cursor:pointer;padding:0}button:hover,a:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{width:min(1120px,91%);margin:auto}header,.brand,.controls,.byline,.toolbar,.foot,.search{display:flex;align-items:center}
+header{height:78px;justify-content:space-between}.brand{gap:12px;font-weight:760;text-decoration:none;color:var(--ink);font-size:23px;letter-spacing:-.7px}
+.logo{display:grid;place-items:center;background:conic-gradient(#952088,#ed2011 13%,#ffa018 27%,#60d340 65%,#8cd7f1 97%,#edf0f3 97%);border-radius:50%;width:41px;height:41px}
+.logo:before{content:"70";color:#358531;background:white;width:32px;height:32px;border-radius:50%;font:600 16px/32px -apple-system,Arial;text-align:center}
+.byline{gap:20px;font-size:14px;color:var(--soft)}.byline button{display:inline-flex;gap:7px;align-items:center;font-weight:600;color:var(--accent)}
+.hero{background:#102e50;position:relative;overflow:hidden;border-radius:26px;padding:40px 46px 42px;color:white;isolation:isolate}
+.hero svg{position:absolute;height:100%;max-width:48%;right:0;top:0;z-index:-1;opacity:.98}
+.kicker,.label{font-size:12px;line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:1.65px}.kicker{color:#8ce4d0}
+h1{font-size:clamp(36px,4.6vw,58px);letter-spacing:-.046em;line-height:1.05;margin:14px 0 16px}.hero p{margin:0;max-width:min(535px,53%);line-height:1.48;color:#e3effe;font-size:18px}
+.controls{position:sticky;top:0;z-index:3;gap:12px;padding:18px 0;background:var(--paper)}
+.search{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);color:var(--soft)}
+.search svg{margin-left:19px;flex-shrink:0}.search input{padding:14px 12px;width:100%;border:0;background:none;min-width:0;color:var(--ink);outline:0}.search:focus-within{box-shadow:0 0 0 2px var(--focus)}
+::placeholder{color:var(--soft);opacity:1}.pill{background:var(--surface);padding:14px 19px;border-radius:16px;border:1px solid var(--line);font-size:16px;font-weight:620;white-space:nowrap;box-shadow:var(--shadow)}
+.pill[aria-pressed=true]{background:var(--pale);color:var(--accent);border-color:var(--accent)}
+#menu{display:none}.layout{display:grid;grid-template-columns:258px minmax(0,1fr);gap:56px;align-items:start;padding:19px 0 62px}
+aside{position:sticky;top:105px;max-height:calc(100vh - 118px);overflow:auto;padding:5px}
+.label{color:var(--soft);margin:3px 12px 15px}
+nav a,.back{display:flex;align-items:center;justify-content:space-between;color:var(--ink);font-weight:550;font-size:15px;text-decoration:none;border-radius:10px;padding:10px 12px;margin-bottom:2px}
+nav a:hover,nav a.active{background:var(--pale);text-decoration:none;color:var(--accent)}nav a span{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+.back{color:var(--accent);border-top:1px solid var(--line);border-radius:0;margin-top:12px;padding-top:16px}
+.toolbar{justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);margin-bottom:18px}
+.toolbar button,#reset{color:var(--accent);font-weight:600;min-height:36px}
+h2{font-size:29px;letter-spacing:-.035em;line-height:1.2;margin:0 0 15px}section{margin-bottom:42px}
+details{border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 10px;background:var(--surface);overflow-wrap:anywhere}
+details[open]{border-color:var(--accent)}summary{display:flex;gap:16px;align-items:center;list-style:none;padding:18px 22px;cursor:pointer;font-size:19px;line-height:1.36;letter-spacing:-.018em;font-weight:650}
+summary::-webkit-details-marker{display:none}summary:hover,details[open] summary{color:var(--accent)}
+.num{white-space:nowrap;flex-shrink:0;font-size:13px;color:var(--soft);letter-spacing:.04em;font-weight:500;font-variant-numeric:tabular-nums}
+summary:after{content:"+";font:400 25px/1 Arial;color:var(--accent);margin-left:auto}details[open] summary:after{content:"−"}
+.scheda{padding:0 26px 20px 55px}.scheda p{margin:0 0 15px}.scheda strong{font-weight:675}
+.dove{font-size:15px;line-height:1.5;color:var(--soft);font-weight:540;border-bottom:1px solid var(--line);padding-bottom:16px}
+p.nota{background:var(--tip);color:var(--sea);border-radius:12px;padding:14px 17px;font-size:16px}.perma{font-size:14px}
+mark{background:#ffdf80;color:#14243d;border-radius:3px}
+footer{padding:24px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.foot{justify-content:space-between;gap:18px;flex-wrap:wrap}.foot a{font-weight:600}footer p{max-width:820px}
+[hidden]{display:none!important}.onlyjs{display:none}.js .onlyjs{display:flex}.js #reset{display:inline-block}
+@media(max-width:980px){.hero svg{right:-70px;opacity:.6}.layout{gap:24px;grid-template-columns:218px minmax(0,1fr)}.hero{padding:34px}.hero p{max-width:65%}}
+@media(max-width:760px){
+html{scroll-padding-top:136px}body{font-size:16px}.wrap{width:92%}header{height:67px}.brand{font-size:21px;gap:8px}.byline{font-size:13px;gap:12px}.byline svg{display:none}.hero{padding:26px 23px;border-radius:20px}.hero p{font-size:16px;max-width:93%}.hero svg{opacity:.17;right:-80px;max-width:110%}
+h1{font-size:clamp(33px,8.5vw,47px)}.kicker{font-size:11px}.controls{gap:9px;flex-wrap:wrap;padding:12px 0}
+.search{flex:1 0 100%;border-radius:12px}.search input{font-size:16px;padding:10px}.search svg{margin-left:13px}
+.pill{padding:8px 11px;font-size:14px;min-height:42px;flex:1;border-radius:12px}.js #menu{display:block}
+.layout{display:block;padding:7px 0 15px}.js aside{display:none}.js aside.open{display:block;position:sticky;top:121px;z-index:2;max-height:calc(100dvh - 145px);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:14px;background:var(--surface)}aside{position:static;max-height:none;margin-bottom:16px}
+.label,.js aside .back{display:none}.toolbar{margin-bottom:13px;font-size:13px}h2{font-size:25px}summary{font-size:17px;gap:12px;padding:16px 14px}.scheda{padding:0 16px 15px}.num{font-size:12px}.dove{font-size:14px}p.nota{font-size:15px}section{margin-bottom:30px}
+}
+@media(max-width:390px){.byline span{display:none}.hero p{max-width:100%}.hero{padding:23px 18px}.pill{font-size:13px}}
+@media print{body{color:black;background:white;font-size:11pt}.controls,.byline,.perma,.hero svg,aside,.toolbar,.num,summary:after,#empty{display:none!important}.hero{padding:0;background:white;color:black}.hero p,.kicker,.dove,details[open] summary,p.nota{color:#234}h1{font-size:26pt}h2{font-size:19pt;break-after:avoid}.layout{display:block}.wrap{width:100%}details,details[open]{box-shadow:none;border:0}summary{font-size:15pt;padding:10px 0;break-after:avoid}.scheda{padding:0}p{break-inside:avoid}mark{background:none}section{margin:0}}
+</style>
+</head>
+<body id="inizio">
+<div class="wrap">
+<header><a href="#inizio" class="brand"><span class="logo" aria-hidden="true"></span>Carica</a>
+<div class="byline"><span>iPhone e Apple Watch</span><button class="onlyjs" id="stampa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z"/></svg>Stampa</button></div></header>
+<div class="hero">
+<svg viewBox="0 0 500 240" fill="none" aria-hidden="true">
+<defs><path id="curva" d="M-65 228 Q15 96 87 136 T214 66 T355 45 T570 -27"/>
+<linearGradient id="percorso"><stop stop-color="#6db7ff"/><stop offset=".54" stop-color="#67e5c4"/><stop offset="1" stop-color="#e6ff85"/></linearGradient></defs>
+<g stroke="#77c2ff" opacity=".21"><use href="#curva" y="-84"/><use href="#curva" y="-65"/><use href="#curva" y="-47"/><use href="#curva" y="-30"/><use href="#curva" y="-15"/><use href="#curva"/><use href="#curva" y="15"/><use href="#curva" y="30"/><use href="#curva" y="47"/><use href="#curva" y="65"/><use href="#curva" y="84"/><use href="#curva" y="105"/><use href="#curva" y="129"/><use href="#curva" y="156"/><use href="#curva" y="186"/></g>
+<path d="M38 211C69 160 105 205 149 155S197 110 247 129S287 41 350 57S401 114 461 44" stroke="url(#percorso)" stroke-width="5" stroke-linecap="round"/>
+<g fill="#102e50" stroke-width="4"><circle cx="38" cy="211" r="6" stroke="#6db7ff"/><circle cx="247" cy="129" r="6" stroke="#67e5c4"/><circle cx="461" cy="44" r="7" stroke="#e6ff85"/></g><circle cx="461" cy="44" r="16" stroke="#e6ff85" opacity=".5"/></svg>
+<div class="kicker">Guida alle funzioni</div><h1>Come usare Carica</h1>
+<p>Dal primo risveglio al rientro da un’escursione. Trova i comandi, leggi i grafici e scopri i gesti meno evidenti.</p>
+</div>
+<div class="controls onlyjs"><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="cerca" type="search" aria-label="Cerca in tutta la guida" placeholder="Cerca una funzione…" autocomplete="off"></label>
+<button id="menu" class="pill" aria-expanded="false" aria-controls="indice">Indice</button>
+<button id="consigli" class="pill" aria-pressed="false">Consigli e scorciatoie</button></div>
+<div class="layout"><aside id="indice"><div class="label">Argomenti</div><nav aria-label="Indice"><a href="#gruppo-1">Primi passi<span>4</span></a>
+<a href="#gruppo-2">Energia e recupero<span>3</span></a>
+<a href="#gruppo-3">Sonno<span>3</span></a>
+<a href="#gruppo-4">Coach e giornata<span>6</span></a>
+<a href="#gruppo-5">Storico e statistiche<span>5</span></a>
+<a href="#gruppo-6">Programmi<span>3</span></a>
+<a href="#gruppo-7">Sport e diretta<span>6</span></a>
+<a href="#gruppo-8">Avvisi e fine attività<span>4</span></a>
+<a href="#gruppo-9">Mappe e percorsi<span>5</span></a>
+<a href="#gruppo-10">Widget e assistenza<span>3</span></a></nav>
+<a class="back" href="#inizio">Torna in alto <span aria-hidden="true">↑</span></a></aside>
+<main><div class="toolbar onlyjs"><span id="totale" role="status">42 schede</span><button id="apri">Apri tutte</button></div>
+<div id="empty" hidden><h2>Nessuna scheda trovata</h2><p>Prova una parola più breve o cerca in tutta la guida.</p><button id="reset">Rivedi tutte le schede</button></div>
+<section id="gruppo-1"><h2>Primi passi</h2>
+<details id="avvio"><summary><span class="num">01</span><span>Il primo avvio</span></summary><div class="scheda"><p class="dove">iPhone e Apple Watch · Prima apertura di Carica</p>
+<p><strong>Consenso e condizioni.</strong> Apri le condizioni e l’informativa sulla privacy. Con «Accetta e continua» autorizzi Carica a elaborare i dati. Se le condizioni cambiano, puoi rileggerle. Accettare la nuova versione conserva lo storico.</p>
+<p><strong>Nome facoltativo.</strong> Puoi continuare senza scrivere il nome. Potrai aggiungerlo in seguito nel Profilo. Nella Home, il cerchio con «?» prende il posto dell’iniziale.</p>
+<p><strong>Accesso a Salute.</strong> Scegli «Richiedi accesso ai dati Salute». Carica legge i dati disponibili per ricostruire le tue giornate. Chiede di scrivere in Salute quando scegli una funzione che ne ha bisogno, per esempio registrare una notte mancante.</p>
+<p><strong>Permessi facoltativi.</strong> Puoi rimandare le notifiche e l’uso della posizione. Se cambi idea, apri le rispettive voci nelle Impostazioni di Carica.</p>
+<p><strong>Prima lettura.</strong> Segui l’avanzamento mentre Carica ricostruisce sonno, movimento, allenamenti e recupero. Se la lettura si interrompe, usa «Riprova calibrazione». Se manca l’accesso, verifica i permessi e la presenza di dati recenti in Salute.</p>
+<p><strong>Preparare il Watch.</strong> Installa Carica anche sull’orologio abbinato, aprila e completa le richieste sul polso. Il promemoria sull’iPhone si chiude con «Ho capito». Puoi selezionare «Non mostrare più questo avviso».</p>
+<p class="nota"><strong>Perché il Coach aspetta?</strong> «Sto imparando a conoscerti» conta i giorni disponibili su 28. Valgono anche le misure precedenti all’installazione. Finché mancano dati, i risultati sono provvisori e alcuni riquadri appaiono grigi.</p>
+<a class="perma" href="#avvio">Link a questa scheda</a></div></details>
+<details id="home"><summary><span class="num">02</span><span>La Home e il giro guidato</span></summary><div class="scheda"><p class="dove">iPhone · Schermata principale e Impostazioni › Aiuto e assistenza</p>
+<p><strong>Orientarsi.</strong> In alto trovi il saluto e il Coach. Più sotto ci sono recupero, sonno e misure del cuore. Scorri ancora per Attività, Carica live e Storico della Carica. I riquadri disponibili dipendono dai dati raccolti.</p>
+<p><strong>Due scorciatoie in alto.</strong> Tocca la data per aprire il calendario del Coach. Tocca l’iniziale, o il punto interrogativo, per entrare nelle Impostazioni. Se Carica conosce la tua data di nascita, il giorno del compleanno cambia il saluto.</p>
+<p><strong>Aggiornare i dati.</strong> Torna in cima alla Home, trascina verso il basso e rilascia. Carica controlla di nuovo Salute. I dati del Watch possono arrivare più tardi.</p>
+<p><strong>Aprire una scheda.</strong> Tocca il riquadro, poi «Mostra di più» per spiegazioni e grafici. «Nascondi» riduce il dettaglio. Trascina il bordo superiore verso il basso per chiudere. Il Coach si apre già esteso.</p>
+<p><strong>Rivedi il giro guidato.</strong> Avanza o torna indietro tra le spiegazioni. Puoi interrompere con «Salta tutto» e confermare, oppure scegliere «Continua il giro». Alla riapertura scegli «Riprendi da dove eri rimasto» o «Ricomincia da capo».</p>
+<p><strong>Novità e tappe rinviate.</strong> Dopo un aggiornamento potresti vedere solo le spiegazioni cambiate. Alcune tappe si presentano quando i dati necessari diventano disponibili.</p>
+<p class="nota"><strong>Guida da polso, sul telefono.</strong> In «Aiuto e assistenza» scegli «Apple Watch». Tocca le immagini dell’orologio per ingrandire quadrante, schermate dell’allenamento e avvisi.</p>
+<a class="perma" href="#home">Link a questa scheda</a></div></details>
+<details id="profilo"><summary><span class="num">03</span><span>Profilo, cuore e forma fisica</span></summary><div class="scheda"><p class="dove">iPhone · Iniziale › Impostazioni › scheda con il tuo nome</p>
+<p><strong>Dati personali.</strong> Tocca il campo del nome per modificarlo e la data di nascita per aprire le rotelle. Controlla il sesso biologico. Conferma con «Salva» o torna ai dati precedenti con «Annulla». Età e sesso servono per alcuni confronti personali.</p>
+<p><strong>Sincronizza con Salute.</strong> Riapri la richiesta di accesso per i dati che Salute può ancora chiederti. Se hai già negato un permesso, controlla anche le autorizzazioni nell’app Salute.</p>
+<p><strong>Zone FC.</strong> FC significa frequenza cardiaca, espressa in battiti al minuto. Carica propone una FC massima usando l’età e i valori osservati quando disponibili. Sposta il cursore per impostarla tu, controlla come cambiano le cinque zone e salva. «Ripristina auto» riattiva il calcolo automatico.</p>
+<p><strong>Leggere le zone.</strong> Z0 indica il riposo. Da Z1 a Z5 aumenta l’intensità. I riferimenti LT1 e LT2 indicano i passaggi tra sforzo più facile e più impegnativo. Le zone ricompaiono negli obiettivi e nei riepiloghi degli allenamenti.</p>
+<p><strong>VO₂max.</strong> È una stima della capacità di usare ossigeno durante lo sforzo. Scegli «Aggiorna con l’orologio» per usare Salute oppure «Inserisci un valore» per registrare o confermare una misura che conosci.</p>
+<p class="nota"><strong>Se manca il VO₂max.</strong> «Il mio orologio non lo misura» sospende i richiami. Carica usa gli altri dati per la forma fisica e lascia indisponibile l’età fitness. Puoi cambiare scelta dal Profilo o aprire le opzioni dall’avviso nella Home.</p>
+<a class="perma" href="#profilo">Link a questa scheda</a></div></details>
+<details id="preferenze"><summary><span class="num">04</span><span>Aspetto, unità e permessi</span></summary><div class="scheda"><p class="dove">iPhone · Iniziale › Impostazioni › App</p>
+<p><strong>Tema.</strong> Scegli «Chiaro» o «Scuro» per mantenere lo stesso aspetto. «Automatico» segue l’impostazione dell’iPhone.</p>
+<p><strong>Unità di misura.</strong> Il sistema metrico usa metri, chilometri, km/h e minuti al chilometro. Il sistema imperiale usa anche piedi, iarde, miglia, miglia orarie e minuti al miglio. La scelta vale anche per i programmi sul Watch. Una seduta già iniziata conserva le unità della partenza.</p>
+<p><strong>Passo e velocità.</strong> Se sullo schermo leggi 6 min/km, impieghi sei minuti per un chilometro. Scendendo a 5 min/km vai più veloce. In km/h accade il contrario, il numero cresce con la velocità.</p>
+<p><strong>Posizione.</strong> «Usa la posizione» mostra se l’iPhone ha dato il permesso. Carica usa la posizione mentre apri l’app per conoscere la quota e riconoscere cambi di altitudine. Il percorso dell’allenamento sul Watch richiede l’accesso sul polso.</p>
+<p><strong>Cambiare il permesso.</strong> Se non hai ancora deciso, puoi rispondere alla richiesta. Per cambiare una scelta precedente, usa «Apri Impostazioni» e scegli «Mentre usi l’app» o «Mai» nella voce Posizione.</p>
+<p><strong>Notifiche.</strong> Puoi scegliere separatamente gli avvisi di Carica. «Permesso di sistema» indica se l’iPhone li ammette. «Attiva ora» richiede il permesso quando manca ancora la prima risposta.</p>
+<p class="nota"><strong>Se un avviso non arriva.</strong> Verifica sia la singola voce in Carica sia il permesso dell’iPhone. Le vibrazioni durante lo sport si regolano a parte, sul Watch o nella diretta.</p>
+<a class="perma" href="#preferenze">Link a questa scheda</a></div></details>
+</section>
+<section id="gruppo-2"><h2>Energia e recupero</h2>
+<details id="carica"><summary><span class="num">05</span><span>Carica live e Storico</span></summary><div class="scheda"><p class="dove">iPhone · Home › Carica live e Storico della Carica</p>
+<p><strong>Il cerchio.</strong> Il numero stima l’energia disponibile, da 5 a 100. Il sonno e il riposo possono farlo salire. Movimento, allenamento e stress possono farlo scendere. Durante una registrazione con Carica puoi vedere l’aggiornamento dal Watch.</p>
+<p><strong>Il periodo.</strong> Scegli «24h», «7gg» o «14gg» per vedere l’ultima giornata o confrontare più giorni. Leggi il minimo, il massimo e il valore attuale. Le fasce sullo sfondo indicano quando dormivi e quando ti allenavi. Possono comparire anche i pisolini.</p>
+<p><strong>Sovrapporre le misure.</strong> Tocca «FC», «VFC» e «Stress» sotto la curva. Puoi combinarli o spegnerli uno alla volta. La VFC descrive quanto varia il tempo tra un battito e il successivo.</p>
+<p><strong>Ritrovare un momento.</strong> Tieni il dito sul grafico e spostalo. Leggi ora, Carica e misure disponibili vicino a quel momento. Una pausa nella linea può indicare che mancavano letture.</p>
+<p><strong>Cifra sfumata.</strong> Quando mancano dati recenti, la punta della curva e la cifra possono apparire sfocate. Carica sta stimando il tratto in corso. Anche le stime già archiviate possono apparire nitide.</p>
+<p><strong>Grafico largo.</strong> Lascia visibile almeno metà dello Storico, solleva il dito, aspetta che lo scorrimento si fermi e ruota l’iPhone in orizzontale. Torna in verticale per ritrovare la Home.</p>
+<p class="nota"><strong>Rivedere l’animazione.</strong> Tieni premuto il cerchio di Carica live. L’anello si riempie fino a 100. Al rilascio torna al valore attuale. I dati restano uguali.</p>
+<a class="perma" href="#carica">Link a questa scheda</a></div></details>
+<details id="recupero"><summary><span class="num">06</span><span>Tre modi di leggere il recupero</span></summary><div class="scheda"><p class="dove">iPhone · Home › Prontezza, Tempo di recupero e Indice di recupero</p>
+<p><strong>Prontezza.</strong> Risponde a «Come ho iniziato la giornata?». È la stima al risveglio della disponibilità a sostenere uno sforzo. Combina sonno, VFC, FC a riposo, Carica, allenamenti recenti e stress.</p>
+<p><strong>Gli ultimi sette risvegli.</strong> Apri la scheda per vedere le colonne, la media e il minimo. La linea blu rappresenta la media dei valori visibili. Le giornate passate vengono ricostruite con le informazioni ancora disponibili.</p>
+<p><strong>Tempo di recupero.</strong> Risponde a «Quanto manca per recuperare dagli allenamenti?». Il conto in ore e minuti scende col passare del tempo. Un altro allenamento può farlo risalire. Il cerchio a zero indica che la stima è terminata.</p>
+<p><strong>La curva di sette giorni.</strong> Controlla il picco e il tempo trascorso dall’ultimo allenamento. Le fasce azzurre collocano gli sforzi sulla curva. Scorri col dito per leggere un punto. I tratti tratteggiati segnalano intervalli incerti o una previsione.</p>
+<p><strong>Indice di recupero.</strong> Risponde a «Come ha reagito il mio corpo?». Apri il voto su 10 e confronta i contributi dello stress di ieri, della FC a riposo al risveglio e della VFC della notte. Una misura assente può essere esclusa.</p>
+<p class="nota"><strong>Come mai i valori sono diversi?</strong> Puoi svegliarti con una buona Prontezza e avere ancora ore di recupero dopo una corsa. Le due stime, indicate come «Beta», descrivono momenti diversi. Considera anche come ti senti.</p>
+<a class="perma" href="#recupero">Link a questa scheda</a></div></details>
+<details id="cuore"><summary><span class="num">07</span><span>Battiti, VFC e stress</span></summary><div class="scheda"><p class="dove">iPhone · Home › FC a riposo, VFC notturna e Stress</p>
+<p><strong>FC a riposo.</strong> Carica cerca la mezz’ora con la media di battiti più bassa da mezzanotte a ora. Può trovarla anche di giorno. Per questo il dato può cambiare e differire da quello mostrato in Salute.</p>
+<p><strong>Due confronti per la FC.</strong> La scheda confronta la misura con il tuo valore abituale delle quattro settimane precedenti e mostra anche la media di sette giorni. Sotto trovi le colonne della settimana e la curva dei battiti nelle ultime 24 ore.</p>
+<p><strong>VFC notturna.</strong> Leggi il valore in millisecondi, quanto si discosta dal tuo riferimento personale e quante notti servono ancora per costruirlo. «Baseline» indica il tuo valore abituale. Il grafico della notte mostra le singole misure e la media.</p>
+<p><strong>Ultima misura o notte intera?</strong> Il dato più recente del Watch può risalire al pomeriggio. La scheda «VFC notturna» riassume invece la notte indicata. Controlla sempre data e ora accanto al valore.</p>
+<p><strong>Stress.</strong> È una stima dell’attivazione del corpo ricavata da FC e VFC. Guarda il livello, lo scarto dalla media, la curva delle 24 ore e le medie giornaliere degli ultimi sette giorni. Oggi conta fino all’ultima lettura.</p>
+<p class="nota"><strong>Leggere i grafici.</strong> Trascina sulle colonne per cambiare giorno. Tocca di nuovo la stessa colonna per togliere la selezione. Sulle curve delle misure, tieni il dito e spostalo per leggere l’orario del campione più vicino.</p>
+<a class="perma" href="#cuore">Link a questa scheda</a></div></details>
+</section>
+<section id="gruppo-3"><h2>Sonno</h2>
+<details id="sonno"><summary><span class="num">08</span><span>Sonno e bilancio delle notti</span></summary><div class="scheda"><p class="dove">iPhone · Home › Sonno › Mostra di più</p>
+<p><strong>Quale notte stai leggendo?</strong> Controlla la data sopra l’anello. Se oggi manca una registrazione, potresti vedere l’ultima notte disponibile. La colonna del risveglio comprende anche il sonno iniziato prima di mezzanotte.</p>
+<p><strong>Orari e fasi.</strong> Leggi inizio, fine e durata. L’anello colloca il sonno nella giornata e può mostrare i pisolini. Se disponibili, trovi anche i tempi di sonno profondo, principale o leggero, REM e veglia. REM è il nome di una fase del sonno.</p>
+<p><strong>Riaprire una notte.</strong> Tocca una delle sette colonne per cambiare la notte mostrata sopra il grafico. Ritocca la colonna selezionata per tornare alla più recente. Il confronto usa le notti precedenti disponibili.</p>
+<p><strong>Bilancio sonno.</strong> Mostra quanto hai dormito in più o in meno rispetto al riferimento per la tua età, fino alle ultime tre notti registrate. Se manca l’età, completa la data di nascita nel Profilo.</p>
+<p><strong>Quanto avevi previsto?</strong> Il confronto sotto il bilancio affianca il sonno effettivo al consiglio dato prima di quella notte. Se la vecchia previsione manca, la scheda lo segnala.</p>
+<p><strong>Sonno consigliato.</strong> Indica la durata proposta per la prossima notte, tenendo conto anche delle notti recenti. Per scegliere la Carica che vorresti trovare domattina, apri invece «Carica al risveglio».</p>
+<p class="nota"><strong>Se manca una colonna.</strong> Verifica che il Watch abbia già trasferito la notte in Salute. Se mancano davvero gli orari, nella scheda compare il pannello per registrarli a mano.</p>
+<a class="perma" href="#sonno">Link a questa scheda</a></div></details>
+<details id="modifica-notte"><summary><span class="num">09</span><span>Aggiungere o correggere il sonno</span></summary><div class="scheda"><p class="dove">iPhone · Home › Sonno › dettaglio della notte</p>
+<p><strong>Aggiungere una notte mancante.</strong> Cerca «Nessun dato di sonno». Il pannello riguarda gli ultimi sette giorni e considera la notte terminata oggi dalle 6 in poi. Se mancano più notti, scegli la data corretta prima di cambiare gli orari.</p>
+<p><strong>Registrare gli orari.</strong> Regola «Addormentato alle» e «Svegliato alle». Verifica le due date se hai superato la mezzanotte. Controlla la durata e tocca «Registra notte». L’operazione scrive in Salute e può richiedere il relativo permesso.</p>
+<p><strong>Correggere l’ultima notte.</strong> Torna all’ultima notte disponibile. Tocca la chiave al centro dell’anello per aprire «Modifica notte». Muovi le due maniglie a scatti di cinque minuti e controlla gli orari riportati sopra l’anello.</p>
+<p><strong>Quali cambi sono possibili?</strong> Puoi estendere una notte misurata, per esempio se hai indossato il Watch tardi. Se la notte è interamente manuale e registrata da Carica puoi anche accorciarla.</p>
+<p><strong>Confermare o ripensarci.</strong> Usa «Applica modifica» per registrare la correzione oppure «Annulla» per uscire. Quando disponibile, «Ripristina originale» riporta gli orari a quelli iniziali.</p>
+<p class="nota"><strong>Se il Watch recupera la notte in ritardo.</strong> Usa «Ripristina notte di Salute» quando compare. Carica toglie le proprie aggiunte manuali per quella notte e conserva le misure originali. Nel giro guidato puoi esplorare l’esempio senza salvare.</p>
+<a class="perma" href="#modifica-notte">Link a questa scheda</a></div></details>
+<details id="piano-serale"><summary><span class="num">10</span><span>Il piano per questa notte</span></summary><div class="scheda"><p class="dove">iPhone · Home › Carica al risveglio › Piano per questa notte</p>
+<p><strong>Il punto di partenza.</strong> Nella parte alta confronta il valore del mattino con la media dei sette giorni precedenti. Il giudizio indica se è stabile, in salita o in calo. La linea blu ripete il confronto per ogni risveglio.</p>
+<p><strong>La tua notte abituale.</strong> Leggi il sonno consigliato e gli orari stimati di addormentamento e risveglio. Tocca l’ora della sveglia per vedere quali giornate, abitudini feriali e fine settimana contribuiscono alla previsione.</p>
+<p><strong>Scegliere l’obiettivo.</strong> Sposta il cursore della Carica che desideri al risveglio. Osserva gli estremi della fascia, l’ora a cui andare a letto e quella di fine sonno. La durata cambia mentre sposti il cursore.</p>
+<p><strong>Perché il cursore si ferma?</strong> Carica considera le tue notti più brevi e più lunghe e il tempo che rimane. Se serve più tempo anche coricandoti subito, compare «Sveglia più tardi». L’orario è una stima. La sveglia dell’iPhone resta invariata.</p>
+<p><strong>Promemoria.</strong> Attiva «Vai a letto» nelle Notifiche. Se con gli orari abituali la previsione resta sotto l’obiettivo, Carica può avvisarti quattro ore prima. Con un addormentamento alle 23, l’avviso può arrivare alle 19. Servono abitudini sufficienti e almeno sei ore dal risveglio.</p>
+<p class="nota"><strong>Quando si salva?</strong> Dalla scheda e dal piano aperto toccando la notifica, il cursore salva la scelta. Se apri il piano dal richiamo in alto dentro l’app, premi «OK» per confermare e chiudere il richiamo per la notte. «Annulla» scarta la modifica.</p>
+<a class="perma" href="#piano-serale">Link a questa scheda</a></div></details>
+</section>
+<section id="gruppo-4"><h2>Coach e giornata</h2>
+<details id="coach"><summary><span class="num">11</span><span>Il consiglio di oggi</span></summary><div class="scheda"><p class="dove">iPhone · Home › Consiglio del Coach</p>
+<p><strong>La giornata proposta.</strong> Leggi se il Coach suggerisce riposo, scarico attivo, attività moderata o intensa. Apri la scheda per vedere quali segnali hanno pesato sulla scelta. Se mancano misure recenti del cuore, può comparire un avviso al posto delle indicazioni dettagliate.</p>
+<p><strong>Cosa fare oggi.</strong> Quando c’è una proposta, trovi sport, durata e intensità. Tocca la riga dell’attività per leggere come affrontarla. Se compare un’alternativa puoi aprire anche quella. Dopo un allenamento il messaggio può passare al recupero.</p>
+<p><strong>Quando allenarsi.</strong> Tocca la fascia oraria con «Picco performance». La spiegazione mostra gli orari possibili, il periodo evidenziato in oro, gli orari da evitare, la precisione della stima e le fonti usate.</p>
+<p><strong>Se si fa tardi.</strong> Il Coach può suggerire una versione breve della seduta o un’attività leggera. La proposta cambia con l’ora, il riposo e l’attività già registrata.</p>
+<p><strong>Il tuo obiettivo.</strong> Tocca «Mantenimento», «Migliorare la resistenza», «Aumentare la forza» o «Perdere peso». La preferenza orienta la scelta fra gli sport che pratichi quando la giornata consente di allenarti. Una giornata di riposo può restare tale.</p>
+<p><strong>Prepara un’uscita.</strong> Nella stessa scheda trovi «Allenamenti programmati» per costruire una sequenza e «Carica traccia da seguire» per preparare un percorso. Cerca i due comandi anche quando manca il consiglio dettagliato.</p>
+<p class="nota"><strong>Durante il giro guidato.</strong> L’esempio di programma resta una dimostrazione. Se invece cambi «Il tuo obiettivo», Carica conserva la scelta.</p>
+<a class="perma" href="#coach">Link a questa scheda</a></div></details>
+<details id="calendario"><summary><span class="num">12</span><span>Calendario, costanza e traguardi</span></summary><div class="scheda"><p class="dove">iPhone · Data in alto nella Home oppure Consiglio del Coach › La tua costanza</p>
+<p><strong>Sfogliare i mesi.</strong> Tocca la data nella Home. Usa le frecce ai lati del mese, poi tocca un giorno per leggere la scheda sotto il calendario. Il bordo distingue oggi dal giorno selezionato.</p>
+<p><strong>I quattro colori.</strong> Rosso indica riposo, arancione scarico attivo, verde allenamento moderato e azzurro intenso. La legenda sotto il mese ricorda il significato dei pallini.</p>
+<p><strong>Che cosa ho fatto?</strong> Per i giorni passati trovi il tipo di consiglio conservato con la risposta e, quando disponibile, l’attività registrata con la durata. «Nessun dato» può dipendere dalla mancanza di una risposta al Coach. Per l’elenco delle sedute apri «Allenamenti».</p>
+<p><strong>Che cosa farò?</strong> Oggi leggi il consiglio attuale. Per i prossimi 21 giorni puoi trovare una previsione, riconoscibile dai pallini più chiari. Carica la ricalcola quando apri il calendario. Il consiglio effettivo dipende da come starai quel giorno.</p>
+<p><strong>La tua costanza.</strong> Tocca il riquadro nel Coach per vedere la serie di giorni consecutivi e quanti consigli hai seguito negli ultimi 14 giorni. La striscia distingue «Seguito», «Non seguito» e «Nessuna risposta».</p>
+<p><strong>I tuoi badge.</strong> Apri i traguardi per riconoscere i risultati legati alla costanza, alle serie e ai giorni di riposo rispettati. Anche riposarsi quando lo suggerisce il Coach può contare.</p>
+<p class="nota"><strong>Previsione e programma.</strong> Se nel calendario vedi una corsa ipotizzata, per seguire delle ripetute sul Watch devi comunque creare o scegliere un allenamento programmato.</p>
+<a class="perma" href="#calendario">Link a questa scheda</a></div></details>
+<details id="risposte"><summary><span class="num">13</span><span>Risposte e riepiloghi</span></summary><div class="scheda"><p class="dove">iPhone e Apple Watch · Avvisi, Home e dettaglio del Coach</p>
+<p><strong>Al risveglio.</strong> Tocca la notifica «Recap notte» sull’iPhone. In «Come ti senti?» indica l’energia e come hai dormito. Puoi confermare le due risposte o usare «Salta». Queste informazioni aiutano il Coach a interpretare la giornata.</p>
+<p><strong>Dopo lo sport.</strong> Quando appare «Com’è andata?», valuta prima lo sforzo, da «Facile» a «Troppo». Poi indica come ti senti adesso, da «Carico» a «Svuotato». Controlla l’attività indicata e conferma.</p>
+<p><strong>La sera.</strong> Dalle 20 puoi rispondere a «Hai seguito il consiglio?» con «Sì», «In parte» o «No». Quando richiesto, indica se il consiglio era troppo leggero, adatto o troppo intenso. Se la domanda resta aperta, può tornare alle 22.</p>
+<p><strong>Rispondere dall’avviso.</strong> Sull’iPhone o sul Watch, l’azione «No» registra subito la risposta. «Sì» e «In parte» permettono di completarla. I due dispositivi si scambiano la risposta.</p>
+<p><strong>La settimana del Coach.</strong> Il lunedì «La tua settimana» riassume i consigli seguiti, la serie attiva e gli eventuali nuovi traguardi. Quando possibile mostra il confronto con la settimana precedente.</p>
+<p><strong>La settimana della Carica.</strong> Tocca «Settimana in sintesi» per vedere il consumo medio di Carica, i punti consumati giorno per giorno, il sonno medio e il numero di allenamenti.</p>
+<p class="nota"><strong>Hai perso la domanda di ieri?</strong> Prima di mezzogiorno apri il Coach e cerca «Come è andata ieri?» e «Rispondi». Il pulsante compare se c’è un consiglio a cui puoi ancora rispondere.</p>
+<a class="perma" href="#risposte">Link a questa scheda</a></div></details>
+<details id="forma"><summary><span class="num">14</span><span>Livello ed età fitness</span></summary><div class="scheda"><p class="dove">iPhone · Consiglio del Coach › sezione sotto il tuo obiettivo</p>
+<p><strong>Livello fitness.</strong> Apri la barra del livello per vedere come Carica stima la tua forma su 100. Tiene conto di VO₂max, battito a riposo, VFC e abitudini di allenamento. Nel dettaglio trovi le spiegazioni e i dati del profilo usati per il confronto.</p>
+<p><strong>Età fitness.</strong> Tocca il riquadro per confrontare il tuo VO₂max con i valori di riferimento per età e sesso. Controlla se la misura viene da Salute o da un inserimento manuale e quando è stata misurata o confermata.</p>
+<p><strong>Leggere il confronto.</strong> Se trovi una percentuale accanto a «Percentile», quella cifra indica quante persone del gruppo di riferimento hanno un valore inferiore al tuo. Per esempio, 60 significa circa 60 persone su 100.</p>
+<p><strong>Età biologica.</strong> Il riquadro usa la VFC abituale a riposo per un altro confronto per età e sesso. Toccalo per capire quali riferimenti usa Carica e quali limiti ha la stima.</p>
+<p><strong>Aggiornare i dati.</strong> Se vedi «Aggiorna il VO₂max», tocca il richiamo per cambiare la fonte o confermare una misura manuale. Un dato troppo vecchio può incidere meno sulla valutazione. Se mancano età o sesso, apri il Profilo.</p>
+<p class="nota"><strong>Perché due età diverse?</strong> Una deriva dalla capacità aerobica, l’altra dalla variabilità dei battiti. Entrambe sono confronti indicativi.</p>
+<a class="perma" href="#forma">Link a questa scheda</a></div></details>
+<details id="movimento"><summary><span class="num">15</span><span>Passi, calorie e carico</span></summary><div class="scheda"><p class="dove">iPhone · Home › Attività</p>
+<p><strong>Passi.</strong> Apri il riquadro per confrontare il totale di oggi con quello degli altri giorni. Le colonne mostrano l’ultima settimana. Scorri più in basso per seguire l’accumulo dei passi dalla mezzanotte.</p>
+<p><strong>Calorie attive.</strong> Qui trovi l’energia spesa muovendoti. La scheda mostra la giornata in corso, gli ultimi sette giorni e il confronto con il tuo ritmo abituale alla stessa ora.</p>
+<p><strong>Come leggere la percentuale.</strong> Carica confronta l’ultimo quarto d’ora disponibile con la stessa ora nei 14 giorni precedenti. Esclude i giorni con meno di 16 ore di Watch al polso. La linea piena rappresenta oggi, quella tratteggiata il solito andamento fino a sera.</p>
+<p><strong>Carico attività.</strong> Confronta il lavoro fatto con la tua media delle ultime quattro settimane. Sulla scala della scheda, 0 indica nessuna attività, 50 il livello abituale e 100 il doppio del solito.</p>
+<p><strong>Picco e media.</strong> «Picco 7gg» è il punteggio più alto nei sette giorni prima di oggi. «Media 7gg» li riassume tutti. La linea blu del grafico usa per ogni colonna i sette giorni che la precedono.</p>
+<p><strong>Allenamenti.</strong> Il voto su 100 riguarda gli ultimi 30 giorni. Apri la scheda per vedere il numero di sedute, le calorie medie e il peso di distribuzione, costanza, tempo dall’ultimo allenamento ed equilibrio fra ultima settimana e quattro settimane.</p>
+<p class="nota"><strong>Un esempio.</strong> Alle 11 hai fatto 4.500 passi. Se alla stessa ora ne fai di solito 3.000, il confronto segna +50%. Puoi essere avanti sul solito anche prima di finire la giornata.</p>
+<a class="perma" href="#movimento">Link a questa scheda</a></div></details>
+<details id="notifiche"><summary><span class="num">16</span><span>Quali avvisi ricevere</span></summary><div class="scheda"><p class="dove">iPhone · Impostazioni › App › Notifiche</p>
+<p><strong>Vai a letto.</strong> Abilita il promemoria collegato all’obiettivo di Carica del mattino. Sul telefono tocca l’avviso per aprire il piano serale. L’azione rapida «OK», quando presente, permette di prenderne atto senza aprire il piano.</p>
+<p><strong>Recap notte.</strong> Ricevi durata del sonno, valutazione del recupero e, quando disponibile, aumento dei punti di Carica. Tocca il riepilogo per indicare come ti senti.</p>
+<p><strong>Feedback serale.</strong> Scegli se ricevere la domanda sul consiglio del Coach. Puoi rispondere anche dalla scheda del Coach quando è ancora aperta la possibilità di farlo.</p>
+<p><strong>Promemoria VO₂max.</strong> Se la misura manca o è datata, l’avviso ti porta alla scelta della fonte. Per un dato inserito a mano puoi confermare il valore o aggiornarlo. Se hai scelto di proseguire senza VO₂max, i richiami si fermano.</p>
+<p><strong>Workout archiviato.</strong> Quando arriva «Allenamento registrato», trovi sport, durata, calorie e, se presente, Carica. Tocca l’avviso per aprire Allenamenti.</p>
+<p><strong>Allenamento rilevato.</strong> Se il Watch non sta registrando con Carica, l’app può avvisarti quando rileva attività prolungata. Il testo distingue FC alta, almeno 2.000 passi in un quarto d’ora o entrambi. Per registrare, apri Carica sul Watch e avvia lo sport.</p>
+<p class="nota"><strong>Silenziare solo il rilevamento.</strong> Nell’avviso usa «Non disturbare più». Questa scelta può restare attiva anche se riaccendi «Allenamento rilevato». Se vuoi solo sospendere gli avvisi, usa l’interruttore nelle Impostazioni. Gli avvisi impostati per uno sport si regolano separatamente.</p>
+<a class="perma" href="#notifiche">Link a questa scheda</a></div></details>
+</section>
+<section id="gruppo-5"><h2>Storico e statistiche</h2>
+<details id="storico"><summary><span class="num">17</span><span>Ritrovare un allenamento</span></summary><div class="scheda"><p class="dove">iPhone · Home › Attività › Allenamenti › Mostra di più</p>
+<p><strong>Gli ultimi 30 giorni.</strong> Il grafico mostra il carico di ogni giornata. Le icone sopra le colonne indicano lo sport. Nell’elenco, tocca una riga per espandere il riepilogo e toccala di nuovo per richiuderlo. Scendi per caricare le uscite precedenti.</p>
+<p><strong>Filtri combinabili.</strong> Apri «Tipo», «Anno» e «Paese». Puoi selezionare più voci e combinare i criteri. Il Paese è quello della partenza, se riconoscibile. Per togliere il filtro scegli di nuovo tutte le voci.</p>
+<p><strong>Ordine.</strong> Scegli data, distanza, durata, D+, calorie o velocità e decidi se partire dai valori più alti o più bassi. Per trovare l’uscita con più salita, scegli D+ e ordine decrescente.</p>
+<p><strong>Preferiti.</strong> Apri un allenamento e tocca la stella nelle statistiche. La stella della barra dei filtri mostra o nasconde la sezione «Preferiti» in cima all’elenco. Nascondere la sezione conserva le tue scelte.</p>
+<p><strong>Storico sulla carta.</strong> I totali di sedute e calorie seguono i filtri. Se ci sono percorsi, tocca la mappa per allargarla. Ingrandisci, passa al satellite o usa la bussola per tornare alla vista d’insieme.</p>
+<p><strong>Se manca il percorso.</strong> Un allenamento può comparire prima della sua mappa. Se leggi «Sincronizzazione in corso…», attendi il trasferimento. Sblocca l’iPhone e aggiorna la Home se necessario. Un’attività senza GPS può avere comunque durata, calorie e battiti.</p>
+<p class="nota"><strong>Cercare a memoria.</strong> Ricordi il sentiero ma hai dimenticato la data? Apri la carta dello Storico e tocca il tracciato che riconosci. Si apre il dettaglio di quell’allenamento.</p>
+<a class="perma" href="#storico">Link a questa scheda</a></div></details>
+<details id="record"><summary><span class="num">18</span><span>Record e statistiche</span></summary><div class="scheda"><p class="dove">iPhone · Allenamenti › Il tuo record oppure una seduta in elenco</p>
+<p><strong>Il tuo record.</strong> Se appare «Avvia screening», avvia il controllo dello storico. Carica cerca la seduta che spicca considerando insieme durata, calorie, FC media e FC massima. Puoi usare «Stop» e poi «Riprendi screening».</p>
+<p><strong>Top ultimi 12 mesi.</strong> A controllo completato, puoi trovare anche la migliore seduta dell’ultimo anno. Se coincide con il record assoluto, basta una scheda. Tocca il record per espanderlo e consultarlo come un allenamento.</p>
+<p><strong>Aprire le statistiche.</strong> Espandi la riga dell’allenamento e tocca uno dei riquadri numerici. Trovi le misure disponibili per quello sport, tra cui distanza, calorie, velocità media e massima, battiti medi ed estremi. Nel canottaggio puoi trovare la frequenza media delle remate.</p>
+<p><strong>Tempo attivo e totale.</strong> Il tempo attivo esclude le pause registrate. Il totale va dalla partenza alla fine. In un giro di un’ora con dieci minuti in pausa, i due tempi sono 50 minuti e un’ora.</p>
+<p><strong>Salita e guadagno.</strong> D+ somma le salite. D− somma le discese quando è mostrato. «Guadagno» confronta la quota finale con quella iniziale. Su un anello puoi accumulare molta salita e tornare alla stessa quota.</p>
+<p><strong>Quote da verificare.</strong> Carica confronta le altezze disponibili con il terreno. Se una quota è in attesa di verifica, alcuni estremi e i relativi comandi possono restare indisponibili.</p>
+<p class="nota"><strong>Dove ho raggiunto il massimo?</strong> Tocca velocità massima, quota massima o minima, FC massima o minima. Se ci sono coordinate, si apre la mappa in quel punto. Per i battiti può essere indicata la posizione GPS più vicina.</p>
+<a class="perma" href="#record">Link a questa scheda</a></div></details>
+<details id="intertempi"><summary><span class="num">19</span><span>Zone, passo e intertempi</span></summary><div class="scheda"><p class="dove">iPhone · Allenamenti › apri una seduta › tocca un riquadro numerico</p>
+<p><strong>Zone FC.</strong> Guarda il tempo passato sotto Z1 e nelle cinque zone. Le fasce indicano gli intervalli di battiti corrispondenti. Trascina un dito sulla curva per leggere i battiti e la durata associata a quel punto.</p>
+<p><strong>Passo medio.</strong> In corsa, camminata ed escursionismo leggi quanti minuti hai impiegato in media per chilometro o miglio. «Miglior intertempo» evidenzia il tratto completo più rapido quando il dato è disponibile.</p>
+<p><strong>Intertempi a piedi.</strong> La tabella suddivide il giro in chilometri o miglia. Per ogni tratto puoi confrontare passo, differenza di quota e FC media. Se il giro finisce a metà del tratto successivo, compare anche la frazione finale.</p>
+<p><strong>Intertempi in bici.</strong> Ogni tratto copre 5 km. La colonna del ritmo riporta la velocità media. Il dislivello di una riga confronta inizio e fine di quel tratto.</p>
+<p><strong>Curva del passo.</strong> Scorri col dito sul grafico per seguire le variazioni durante l’attività. Le indicazioni «Pausa» e «GPS insufficiente» aiutano a distinguere una sosta da un intervallo in cui il ritmo è incerto.</p>
+<p><strong>Tempo per fascia di passo.</strong> Il riepilogo raggruppa il tempo trascorso a ritmi simili, anche quando i tratti appartengono a momenti diversi della seduta.</p>
+<p class="nota"><strong>Una riga col trattino.</strong> Possono esserci abbastanza posizioni per disegnare la strada ma troppo poche per ricavare il passo in un tratto. Un trattino indica un dato indisponibile. Evita di leggerlo come zero.</p>
+<a class="perma" href="#intertempi">Link a questa scheda</a></div></details>
+<details id="mappa-giro"><summary><span class="num">20</span><span>Esplorare la mappa di un giro</span></summary><div class="scheda"><p class="dove">iPhone · Allenamenti › apri una seduta con GPS › tocca la mappa</p>
+<p><strong>A tutto schermo.</strong> Tocca la mappa o uno dei piccoli grafici del percorso. Nel dettaglio trovi la carta e, secondo i dati raccolti, i profili di altimetria, FC e velocità. Il pulsante con la «i» apre «Come usare il dettaglio».</p>
+<p><strong>Muovere la carta.</strong> Allarga o avvicina due dita per cambiare scala. Ruotale per cambiare orientamento. Il globo alterna cartina e satellite. Dopo aver ruotato o ingrandito, tocca la bussola per rivedere tutto il giro con il nord in alto.</p>
+<p><strong>Seguire il pallino.</strong> Trascina un dito sul profilo. Con l’intero giro visibile il pallino si muove sulla carta. Se hai ingrandito, il punto resta al centro mentre la mappa scorre. Leggi quota, FC, velocità, tempo e distanza dove disponibili.</p>
+<p><strong>La lente è una rotella.</strong> Tienila premuta e scorri verso l’alto per ingrandire i grafici, verso il basso per ridurli. Una spinta la fa girare ancora. Tocca per fermarla. Al 100% vedi l’intero percorso.</p>
+<p><strong>Spostare la finestra.</strong> Trascina la fascia colorata per passare a un altro tratto con lo stesso ingrandimento. Puoi fare lo stesso sul profilo della quota di un GPX già salvato.</p>
+<p><strong>Esporta GPX.</strong> Con il percorso disponibile, tocca «Esporta GPX» e scegli dove salvare o condividere il file. Il percorso contiene luoghi e orari della tua uscita. Verifica a chi lo stai inviando.</p>
+<p class="nota"><strong>Scorrimento continuo.</strong> Con il grafico ingrandito, tieni il dito vicino al bordo destro per avanzare o al sinistro per tornare indietro. Puoi tenere il dito fermo.</p>
+<a class="perma" href="#mappa-giro">Link a questa scheda</a></div></details>
+<details id="importa-gpx"><summary><span class="num">21</span><span>Importare un giro già fatto</span></summary><div class="scheda"><p class="dove">iPhone · Impostazioni › Allenamenti › Importa GPX</p>
+<p><strong>Due strade per aprire il file.</strong> Tocca «Scegli file GPX». Oppure apri un GPX ricevuto via AirDrop o dall’app File, scegli Carica e poi «Importa allenamento». Per preparare un giro futuro scegli invece «Traccia da seguire».</p>
+<p><strong>Controllare la corrispondenza.</strong> Verifica nome, data, durata, distanza e numero di punti GPS. Carica cerca un allenamento in Fitness negli stessi orari. Leggi gli eventuali avvisi «Possibile doppione» o «Allenamento già importato».</p>
+<p><strong>Aggiungere o sostituire la traccia.</strong> Per una seduta già presente scegli «Aggiungi tracciato all’esistente» o «Sostituisci tracciato», secondo il caso. Controlla la schermata «Combina dati» prima di procedere.</p>
+<p><strong>Combinare i dati.</strong> Confronta le colonne di Fitness e del file. Per le voci selezionabili scegli quali orari, calorie e distanza conservare. La traccia arriva dal GPX. I battiti disponibili vengono riassociati da Salute. La fine scelta deve comprendere l’ultimo punto del percorso.</p>
+<p><strong>Creare una seduta.</strong> Se manca del tutto, scegli «Crea nuovo allenamento». Se sono due attività diverse puoi crearne una separata. Controlla il tipo di attività e tocca «Crea». Servono i permessi di scrittura per allenamenti e percorsi.</p>
+<p class="nota"><strong>Prima di eliminare qualcosa.</strong> Combinare i dati può creare una nuova copia. Aprila in Fitness e controlla percorso, orari e battiti. Se decidi di rimuovere l’originale, usa solo «Elimina solo allenamento». «Elimina allenamento e dati» può cancellare anche le misure di quell’intervallo.</p>
+<a class="perma" href="#importa-gpx">Link a questa scheda</a></div></details>
+</section>
+<section id="gruppo-6"><h2>Programmi</h2>
+<details id="programmi"><summary><span class="num">22</span><span>Preparare un programma</span></summary><div class="scheda"><p class="dove">iPhone · Consiglio del Coach › Allenamenti programmati</p>
+<p><strong>Creare.</strong> Tocca il pulsante «+» per preparare un programma. Dai un nome riconoscibile, scegli il tipo di allenamento e controlla la sequenza. I tre sport più usati sul Watch sono in cima. Puoi creare programmi anche per gli altri sport.</p>
+<p><strong>Stella e preferiti.</strong> Apri un programma e tocca la stella per aggiungerlo ai preferiti o toglierlo. Sul Watch i preferiti vengono prima degli altri. Qui la stella riguarda il programma da eseguire, separato dalle sedute già registrate.</p>
+<p><strong>Modificare.</strong> Tocca un programma salvato. Cambia nome, sport, fasi o obiettivi e ricontrolla le opzioni rimaste disponibili per lo sport scelto. Se esci con modifiche in sospeso, puoi salvarle, scartarle o annullare l’uscita.</p>
+<p><strong>Salvare e inviare.</strong> Tocca «Salva e invia al Watch». Nell’elenco controlla lo stato. Se vedi «Invia allenamenti», puoi richiedere nuovamente l’invio. «Allenamenti salvati sull’Apple Watch» conferma che li hai al polso.</p>
+<p><strong>Duplicare.</strong> Apri un programma esistente e scorri fino a «Duplica». Usa la copia per una variante, ad esempio sei ripetizioni invece di quattro. Cambia il nome così da riconoscerla sul Watch.</p>
+<p><strong>Eliminare.</strong> Usa «Elimina» dentro il programma oppure scorri la riga verso sinistra nell’elenco e conferma. La rimozione riguarda la biblioteca sia sul telefono sia sul Watch.</p>
+<p class="nota"><strong>Senza portare l’iPhone.</strong> Prima di uscire apri «Allenamenti › Allenamenti programmati» sul Watch e verifica che ci sia la variante giusta. Dopo il trasferimento il Watch può guidarti da solo.</p>
+<a class="perma" href="#programmi">Link a questa scheda</a></div></details>
+<details id="fasi"><summary><span class="num">23</span><span>Fasi, ripetute e recuperi</span></summary><div class="scheda"><p class="dove">iPhone · Allenamenti programmati › apri un programma › Sequenza</p>
+<p><strong>Riscaldamento e defaticamento.</strong> Tocca la fase iniziale o finale. Con «Includi questa fase» scegli se tenerla. Tocca di nuovo la fase per richiudere le regolazioni.</p>
+<p><strong>Aggiungere un tratto.</strong> Con «Aggiungi fase» puoi inserire un tratto libero o un’altra serie di ripetute. Per togliere un blocco aprilo e usa «Elimina fase» quando disponibile.</p>
+<p><strong>Ripetizioni.</strong> Scegli da 1 a 30 ripetizioni nella serie. Imposta il lavoro e il recupero. Controlla il riepilogo dei recuperi inseriti fra le ripetute. Se due serie si susseguono, puoi regolare anche il recupero tra le serie.</p>
+<p><strong>Quando finisce una fase?</strong> Apri «Termina dopo». Per esempio, scegli «Tempo» per tre minuti di lavoro o «Distanza» per 400 metri negli sport compatibili. Con «Quando decido io» dovrai passare tu alla fase successiva.</p>
+<p><strong>Usare l’altitudine.</strong> Negli sport abilitati puoi terminare una fase dopo un dislivello in salita, dopo un dislivello in discesa o raggiungendo una quota. Salire di 200 metri e arrivare a 1.200 metri sono due condizioni diverse.</p>
+<p><strong>Controllare la sequenza.</strong> Prima di inviare, rileggi ordine, durata e distanze. Quando le informazioni bastano, Carica può indicarti quanto durerà il programma.</p>
+<p class="nota"><strong>Esempio di una serie.</strong> Con quattro tratti da tre minuti e due minuti di recupero fra i tratti, hai quattro periodi di lavoro e tre recuperi. Sono 18 minuti prima di eventuale defaticamento.</p>
+<a class="perma" href="#fasi">Link a questa scheda</a></div></details>
+<details id="obiettivi"><summary><span class="num">24</span><span>Scegliere gli obiettivi di fase</span></summary><div class="scheda"><p class="dove">iPhone · Allenamenti programmati › Sequenza › fase di lavoro</p>
+<p><strong>Ritmo libero.</strong> Scegli «Corri liberamente» o «Ritmo libero» per seguire solo la durata o il traguardo della fase. Puoi anche decidere personalmente quando finirla.</p>
+<p><strong>Segui la FC.</strong> Seleziona una zona da Z1 a Z5 oppure «Personalizza». In questo caso imposta i battiti minimi e massimi. Verifica gli estremi in battiti al minuto prima di confermare.</p>
+<p><strong>Segui un passo.</strong> Nella corsa scegli il passo più veloce e quello più lento. Puoi ad esempio fissare una fascia fra 5 e 6 minuti al chilometro. Il tempo più basso è l’andatura più veloce.</p>
+<p><strong>Velocità attuale o media.</strong> Negli sport con GPS puoi impostare una fascia di velocità. In corsa, camminata, escursionismo e ciclismo puoi scegliere anche la velocità media della fase. La media varia più lentamente del dato istantaneo.</p>
+<p><strong>Remate o energia.</strong> Nel canottaggio scegli una frequenza minima e massima delle remate. Con «Mantieni una Carica minima» definisci il livello sotto cui desideri essere avvisato. La soglia riguarda la fase.</p>
+<p><strong>Due obiettivi insieme.</strong> Scegli il principale e «Aggiungi un secondo obiettivo». Per esempio, in corsa puoi controllare sia passo sia FC. «Scambia obiettivi» ne inverte la priorità. Puoi togliere il secondo o rimuovere il principale.</p>
+<p class="nota"><strong>Due scelte diverse.</strong> «Termina dopo» stabilisce quando passare oltre. Gli obiettivi indicano cosa controllare nel frattempo. «Avvisi al cambio fase» regola la vibrazione che segnala il passaggio.</p>
+<a class="perma" href="#obiettivi">Link a questa scheda</a></div></details>
+</section>
+<section id="gruppo-7"><h2>Sport e diretta</h2>
+<details id="watch"><summary><span class="num">25</span><span>Il menu del Watch e la partenza</span></summary><div class="scheda"><p class="dove">Apple Watch · Carica › Allenamenti</p>
+<p><strong>Misure sopra il menu.</strong> Se vedi subito «Allenamenti» e «Impostazioni», scorri verso l’inizio dell’elenco. Tocca Carica, Stress o VFC per le ultime 24 ore, Prontezza per il cerchio del mattino o Tempo di recupero per il grafico di sette giorni.</p>
+<p><strong>Come partire.</strong> In «Allenamenti» tocca uno dei tre sport in evidenza o entra in «Altri sport». Le scorciatoie si adattano all’uso. Puoi anche scegliere «Allenamenti programmati», «Segui traccia GPX» o rivedere «Ultimo allenamento».</p>
+<p><strong>La Carica di partenza.</strong> Il Watch chiede il valore all’iPhone. Se compare «Carica non ricevuta», apri Carica sul telefono vicino per aggiornarlo. Se parti senza un nuovo valore, il Watch può usare l’ultimo dato disponibile o, se manca anche quello, un valore iniziale di 50.</p>
+<p><strong>Aspetto GPS…</strong> Per le attività con percorso guarda l’indicazione di precisione. Attendi che «Inizio» sia disponibile per partire con una posizione più precisa. Negli sport senza GPS puoi passare direttamente all’avvio.</p>
+<p><strong>Permessi e avvio.</strong> Tocca «Inizio». Se compare «Allenamento non avviato», leggi il motivo. Per registrare occorre autorizzare Carica a scrivere gli allenamenti in Salute sul Watch. Puoi tornare alla scelta con «Indietro» prima di iniziare.</p>
+<p class="nota"><strong>Partire senza attendere il GPS.</strong> Tocca «Aspetto GPS…». Il pulsante propone «Inizia comunque». Toccalo di nuovo se vuoi partire accettando che i primi punti del percorso possano essere meno precisi.</p>
+<a class="perma" href="#watch">Link a questa scheda</a></div></details>
+<details id="sport"><summary><span class="num">26</span><span>Tutte le attività disponibili</span></summary><div class="scheda"><p class="dove">Apple Watch · Allenamenti › Altri sport · iPhone › scelta dello sport nel programma</p>
+<p><strong>Con GPS e altimetria.</strong> Arrampicata, Camminata, Ciclismo, Corsa, Equitazione, Escursionismo, Golf, Sci di fondo, Sci discesa, Snowboard, Sport neve.</p>
+<p><strong>Altri sport con GPS.</strong> Baseball, Calcio, Canottaggio, Cricket, Fitness in acqua, Football americano, Immersione, Lacrosse, Nuoto, Paddle, Pallanuoto, Pattinaggio, Pickleball, Rugby, Salto con la corda, Sport acquatici, Surf, Tennis, Vela.</p>
+<p><strong>Senza percorso GPS, dalla A alla F.</strong> Arti marziali, Badminton, Ballo, Basket, Bowling, Boxe, Core training, Cross training, Ellittica, Flessibilità, Forza funzionale, Forza tradizionale.</p>
+<p><strong>Senza percorso GPS, dalla G alla Y.</strong> Ginnastica, HIIT, Hockey, Kickboxing, Mente e corpo, Pallamano, Pallavolo, Pesca, Pilates, Salire le scale, Scherma, Squash, Step, Tai Chi, Tennistavolo, Yoga.</p>
+<p><strong>Altro.</strong> Se l’attività che cerchi manca, trovi anche «Altro» fra le scelte senza percorso. In tutto hai 59 voci, comprese le tre già mostrate in cima al menu.</p>
+<p><strong>Cosa cambia fra sport.</strong> I dati sullo schermo dipendono dallo sport, dalle misure disponibili e dai permessi. La possibilità di disegnare una traccia con il GPS da sola non rende disponibili tutti gli avvisi di distanza o di quota.</p>
+<p class="nota"><strong>Quale sport per la navigazione?</strong> Per seguire un GPX o scegliere una meta sulla carta usa Camminata, Corsa, Escursionismo o Ciclismo. Per la frequenza delle remate scegli Canottaggio.</p>
+<a class="perma" href="#sport">Link a questa scheda</a></div></details>
+<details id="pagine"><summary><span class="num">27</span><span>Le schermate durante lo sport</span></summary><div class="scheda"><p class="dove">Apple Watch · Allenamento in corso › pagina principale</p>
+<p><strong>Prima schermata.</strong> Controlla Carica, durata attiva e pulsazioni. A seconda dello sport compaiono anche mappa, distanza, velocità, passo, salita o remate attuali e medie. Il colore dei battiti aiuta a riconoscere la zona FC.</p>
+<p><strong>Scorri verso l’alto.</strong> La prima pagina successiva è «Zone FC». Guarda il cerchio con i battiti attuali, la curva, la FC media e quella massima. Continua a scorrere in verticale per passare alle altre pagine disponibili.</p>
+<p><strong>Altimetria.</strong> Con un percorso compatibile trovi il profilo, la quota attuale, la differenza rispetto alla partenza, le salite e discese accumulate e gli estremi. «Attesa barometro…» significa che mancano ancora le letture della quota.</p>
+<p><strong>Velocità e passo.</strong> Per le attività con GPS consulta velocità attuale, media e massima. A piedi, nelle attività previste, puoi confrontare anche passo attuale e medio. Nel canottaggio hai una pagina in meno perché manca quella dell’altimetria.</p>
+<p><strong>Nell’altro verso.</strong> Dalla pagina principale scorri verso il basso. Con un GPX trovi «Altimetria GPX». Con un programma trovi la sequenza delle fasi e, scorrendo ancora, gli obiettivi della fase attiva.</p>
+<p><strong>Ultima pagina.</strong> Apri i comandi per pausa, ripresa, salvataggio, eliminazione, silenzio degli avvisi e impostazioni. Se esci e riapri Carica durante la sessione, ritrovi la pagina lasciata.</p>
+<p class="nota"><strong>Due gesti in alto.</strong> Un tocco sulla minimappa apre la carta grande. Una pressione di circa mezzo secondo sul riquadro della Carica mette in pausa o riprende la registrazione. Il riquadro è centrale negli sport senza mappa.</p>
+<a class="perma" href="#pagine">Link a questa scheda</a></div></details>
+<details id="pause"><summary><span class="num">28</span><span>Pause e ripartenze</span></summary><div class="scheda"><p class="dove">iPhone o Watch · Impostazioni › Pausa automatica · Watch › comandi durante la registrazione</p>
+<p><strong>Pausa manuale.</strong> Premi a lungo la Carica sul Watch o usa «Pausa» nei comandi. Anche l’iPhone può mettere in pausa la stessa seduta. Il cronometro del tempo attivo si ferma. Per ripartire scegli «Riprendi» o premi a lungo la Carica.</p>
+<p><strong>Se ti rimetti in movimento.</strong> Negli sport all’aperto può comparire «Vuoi riprendere l’allenamento?». «Riprendi» riavvia la registrazione da quel momento. «Mantieni in pausa» chiude la domanda. Senza risposta la sessione resta ferma.</p>
+<p><strong>Richiami durante una sosta.</strong> Se il Watch continua a rilevare movimento può ripetere la domanda ogni 30 secondi. Vale anche con la pausa automatica disattivata e durante un programma guidato.</p>
+<p><strong>Sosta automatica.</strong> Sull’iPhone scegli «Off», «10s» o «30s» per gli allenamenti all’aperto registrati con Carica. Sul Watch scegli l’attesa e premi «Conferma». Se è attiva, l’app cerca di riconoscere anche la ripartenza.</p>
+<p><strong>Una salita lenta.</strong> Per distinguere una sosta da un tratto a piedi molto lento, il Watch considera anche i passi e i cambi di quota. In bici e sugli sci, se manca la velocità GPS, può riconoscere una sosta dopo due minuti di quiete.</p>
+<p class="nota"><strong>Cambiare solo questo giro.</strong> Durante l’attività apri l’ingranaggio e cerca «Solo per questo allenamento». La pausa automatica è sospesa durante i programmi guidati. Le pause che decidi tu restano disponibili.</p>
+<a class="perma" href="#pause">Link a questa scheda</a></div></details>
+<details id="guida-programma"><summary><span class="num">29</span><span>Seguire un programma al polso</span></summary><div class="scheda"><p class="dove">Apple Watch · Allenamenti › Allenamenti programmati</p>
+<p><strong>Scegli e avvia.</strong> I programmi con la stella sono in cima. Leggi il nome e il riepilogo, tocca quello giusto e avvia l’attività. Se l’elenco è vuoto, torna sull’iPhone e usa «Invia allenamenti».</p>
+<p><strong>Sequenza.</strong> Dalla schermata principale scorri verso il basso. Leggi la fase, la ripetizione in corso e quanto manca al cambio. Per un tratto libero puoi vedere il tempo trascorso. «Poi» anticipa la fase successiva.</p>
+<p><strong>Misure della fase.</strong> Secondo lo sport e il programma, controlla il passo della ripetuta, il passo medio o la velocità media. Il valore della fase può differire dalla media dell’intero allenamento.</p>
+<p><strong>Obiettivo.</strong> Scorri ancora per vedere la fascia da seguire e la posizione del valore attuale. «Aumenta», «In fascia», «Rallenta» o «Sotto il limite» aiutano a interpretare lo scostamento. Con due obiettivi puoi controllare entrambi.</p>
+<p><strong>Avanzare a mano.</strong> Quando hai scelto «Quando decido io», usa «Prossima fase» nella sequenza. Il pulsante resta inattivo durante la pausa. Per una fase a tempo, distanza o quota, il Watch controlla il traguardo.</p>
+<p><strong>Programma completato.</strong> Puoi continuare ad allenarti liberamente oppure andare ai comandi e salvare. La fine della sequenza lascia a te la decisione su quando concludere la registrazione.</p>
+<p class="nota"><strong>Pausa senza cambiare pagina.</strong> Anche nella pagina della sequenza puoi tenere premuto il riquadro «Carica» per circa mezzo secondo. Ripeti il gesto per riprendere.</p>
+<a class="perma" href="#guida-programma">Link a questa scheda</a></div></details>
+<details id="diretta"><summary><span class="num">30</span><span>La diretta sull’iPhone</span></summary><div class="scheda"><p class="dove">iPhone vicino al Watch · Apri Carica durante una registrazione avviata sul Watch</p>
+<p><strong>Una sola registrazione.</strong> Il Watch raccoglie i dati. Aprendo Carica sul telefono puoi seguirli su uno schermo più grande. Scorri in verticale per passare da una pagina all’altra. Le misure disponibili cambiano con lo sport.</p>
+<p><strong>Cruscotto.</strong> Controlla Carica, tempo attivo, distanza, salita o remata media, mappa e FC attuale, media e massima. Durante la pausa il simbolo sostituisce la cifra di Carica. Il colore distingue pausa automatica e manuale.</p>
+<p><strong>Quota e velocità.</strong> La pagina successiva mostra il profilo, quota attuale ed estremi, salita, discesa, guadagno, velocità e distanza. Per corsa, camminata ed escursionismo trovi anche il passo. Con un GPX confronta il percorso con la parte già fatta.</p>
+<p><strong>Con un programma.</strong> Trovi in più la pagina delle ripetute con fase, obiettivi e misure della fase. «Prossima fase» chiede al Watch di avanzare nei tratti manuali. Se leggi «Passaggio non confermato», controlla il polso prima di riprovare.</p>
+<p><strong>Comandi a distanza.</strong> «Pausa», «Riprendi», «Salva» e il cestino agiscono sulla seduta del Watch. Il cestino chiede conferma. Se il collegamento manca, verifica lo stato sul Watch. Puoi chiudere il riquadro «In attesa dell’orologio…».</p>
+<p><strong>Tipo di mappa.</strong> In «Impostazioni › Solo per questo allenamento» scegli «Mappa offline» o «Mappe Apple». La scelta vale sul Watch e sul telefono durante la seduta GPS, anche in pausa. Per cambiare la preferenza dei giri successivi usa «Tipo di mappa» nelle Impostazioni generali del Watch.</p>
+<p class="nota"><strong>Scorrere oltre le ripetute.</strong> Arrivato in fondo alla pagina del programma, continua il gesto verso l’alto e rilascia per passare al cruscotto. Chiudendo l’intero pannello delle Impostazioni torni alla prima pagina della diretta.</p>
+<a class="perma" href="#diretta">Link a questa scheda</a></div></details>
+</section>
+<section id="gruppo-8"><h2>Avvisi e fine attività</h2>
+<details id="avvisi"><summary><span class="num">31</span><span>Configurare gli avvisi sportivi</span></summary><div class="scheda"><p class="dove">Watch · Impostazioni › Avvisi allenamento e Personalizza avvisi · iPhone › diretta › Impostazioni</p>
+<p><strong>Prima di partire.</strong> Attiva «Avvisi allenamento» sul Watch. In «Personalizza avvisi» scegli lo sport, apri la voce che ti interessa e attiva «Attivo». Ogni sport conserva le proprie scelte. L’elenco indica quanti avvisi sono accesi.</p>
+<p><strong>Durante l’allenamento.</strong> Dalla pagina dei comandi apri l’ingranaggio. «Personalizza avvisi» apre direttamente lo sport che stai praticando, anche in pausa. Le modifiche salvate alle soglie valgono subito e restano disponibili per le uscite successive.</p>
+<p><strong>Dal telefono.</strong> Nella diretta apri «Impostazioni». Le scelte arrivano dal Watch. Dopo una modifica aspetta la conferma. Se il Watch ha cambiato nel frattempo lo stesso valore, riapri la voce per rileggerlo.</p>
+<p><strong>Regolare un valore.</strong> Scorri le rotelle o gira la corona sul Watch. Quando vedi «Conferma», premila per applicare la scelta. Tornando indietro prima della conferma conservi il valore precedente.</p>
+<p><strong>Copiare fra sport.</strong> Nello sport da configurare scegli «Copia impostazioni da…» e seleziona lo sport di partenza. Vengono copiate soltanto le voci comuni ai due sport.</p>
+<p><strong>Ripartire dalle impostazioni iniziali.</strong> «Ripristina questo sport» riguarda lo sport aperto. «Ripristina tutti gli avvisi» azzera le preferenze di tutti gli sport. Alla conferma restano gli avvisi sonori di Carica a 20 e a 5.</p>
+<p class="nota"><strong>Silenzio temporaneo.</strong> Usa «Silenzia avvisi» e poi «Riattiva avvisi» nei comandi del Watch, oppure il relativo interruttore sull’iPhone. Questa scelta riguarda la seduta in corso e conserva le soglie salvate.</p>
+<a class="perma" href="#avvisi">Link a questa scheda</a></div></details>
+<details id="soglie"><summary><span class="num">32</span><span>Soglie e obiettivi per sport</span></summary><div class="scheda"><p class="dove">Watch o diretta iPhone · Personalizza avvisi › sport › scegli una misura</p>
+<p><strong>Frequenza cardiaca.</strong> Puoi farti avvisare sopra o sotto un limite, fuori da una fascia o fuori da una zona. Scegli una delle cinque zone FC o personalizza i battiti minimi e massimi. Il limite superiore deve superare quello inferiore.</p>
+<p><strong>Passo.</strong> Per Camminata, Corsa ed Escursionismo puoi controllare i minuti per chilometro o miglio. Nella corsa puoi scegliere un passo obiettivo e un margine uguale nei due sensi.</p>
+<p><strong>Velocità e remate.</strong> Nel Ciclismo puoi controllare la velocità. Nel Canottaggio puoi fissare la frequenza delle remate in colpi al minuto. Scegli la condizione che deve far scattare il segnale.</p>
+<p><strong>Carica bassa e minima.</strong> Usa due avvisi separati. La soglia minima deve restare sotto quella di Carica bassa. Le soglie servono a farti avvisare e lasciano invariato il calcolo dell’energia.</p>
+<p><strong>Filtrare gli scostamenti brevi.</strong> «Attendi dalla partenza» lascia passare i primi minuti. «Durata fuori limite» stabilisce per quanti secondi devi restare fuori dalla fascia prima dell’avviso.</p>
+<p><strong>Quanto spesso ripetere.</strong> «Ripeti dopo» definisce l’attesa prima di un altro richiamo. Con «Solo dopo il rientro», il Watch aspetta che tu rientri nella fascia e ne esca di nuovo.</p>
+<p class="nota"><strong>Esempio per la corsa.</strong> Con passo obiettivo di 6 minuti al chilometro e margine di 15 secondi, la fascia va da 5 minuti e 45 secondi a 6 minuti e 15 secondi.</p>
+<a class="perma" href="#soglie">Link a questa scheda</a></div></details>
+<details id="promemoria"><summary><span class="num">33</span><span>Distanze, promemoria e suoni</span></summary><div class="scheda"><p class="dove">Watch o diretta iPhone · Impostazioni › Personalizza avvisi e Vibrazioni avvisi</p>
+<p><strong>Intervalli e traguardi.</strong> «Tempo trascorso» può ricordarti ogni intervallo. «Obiettivo di durata» segnala il raggiungimento del tempo scelto. Per camminata, corsa, escursionismo e ciclismo trovi anche «Distanza percorsa» e «Obiettivo di distanza».</p>
+<p><strong>Salita, discesa e quota.</strong> Negli sport con altimetria puoi ricevere richiami per la salita o discesa accumulata, impostare un obiettivo di salita o discesa e scegliere una quota da raggiungere.</p>
+<p><strong>Bere e mangiare.</strong> Regola separatamente i due intervalli. Per questi promemoria e per «Tempo trascorso», «Comprendi le pause» conta anche le soste. Se lo lasci spento conta solo l’attività.</p>
+<p><strong>Promemoria a un orario.</strong> Imposta l’ora desiderata. Il Watch segnala la prossima volta in cui l’orologio raggiunge quell’ora, anche se sei in pausa.</p>
+<p><strong>Suono o vibrazione.</strong> Per tempo e distanza contano le notifiche del Watch. Per gli avvisi con l’interruttore «Vibrazione», attivalo per il segnale al polso. Se lo spegni, Carica usa il proprio suono. «Prova suono» lo fa ascoltare sul Watch.</p>
+<p><strong>Vibrazioni avvisi.</strong> Distingui «Avvisi normali» e «Obiettivi raggiunti». Scorri fra i segnali, usa «Prova» a riposo e conferma la scelta. Volume e uscita in cuffia seguono le impostazioni del Watch.</p>
+<p class="nota"><strong>Se hai perso il messaggio.</strong> Gli avvisi sportivi possono apparire anche nella diretta visibile sull’iPhone, compresi cambi di fase e obiettivi. Se i permessi lo consentono, cerca gli avvisi già consegnati anche nel Centro Notifiche.</p>
+<a class="perma" href="#promemoria">Link a questa scheda</a></div></details>
+<details id="riepilogo"><summary><span class="num">34</span><span>Finire e rivedere la seduta</span></summary><div class="scheda"><p class="dove">Watch · Comandi › Salva · Allenamenti › Ultimo allenamento</p>
+<p><strong>Quando puoi salvare.</strong> Il pulsante mostra un conto alla rovescia nelle sedute brevi. «Salva» si abilita dopo 3 minuti e 1 secondo di tempo attivo. I minuti trascorsi in pausa restano esclusi.</p>
+<p><strong>Salvare.</strong> Tocca «Salva» sul Watch o nella diretta sull’iPhone. Puoi farlo anche in pausa. Attendi il messaggio di conferma. Se vedi «Salvataggio in elaborazione», la seduta può comparire in Fitness più tardi.</p>
+<p><strong>Scartare.</strong> Usa il cestino solo se vuoi abbandonare la registrazione in corso. Alla domanda di conferma, «No» ti riporta alla sessione e «Sì» la elimina.</p>
+<p><strong>Sfogliare il riepilogo.</strong> Scorri in verticale fra sport, orari, durata, distanza, D+ e calorie attive. Quando disponibili trovi anche la mappa con partenza e arrivo, profilo altimetrico, FC e zone, passo, velocità e Carica.</p>
+<p><strong>Confrontare partenza e arrivo.</strong> Nella pagina «Carica» puoi vedere la curva, il valore iniziale, quello finale e la differenza. Nella pagina «Altimetria» puoi confrontare anche le due quote e gli estremi del percorso.</p>
+<p><strong>Riaprire l’ultimo giro.</strong> Dopo «Fine» vai su «Allenamenti › Ultimo allenamento». Carica cerca la seduta più recente disponibile in Salute sul Watch. Se la lettura fallisce puoi usare «Riprova».</p>
+<p class="nota"><strong>Oltre le prime righe.</strong> Se l’elenco è lungo, usa «Tutti gli intertempi» o «Tutti i passi». «Fine» chiude la vista estesa e ti riporta alla pagina da cui l’hai aperta.</p>
+<a class="perma" href="#riepilogo">Link a questa scheda</a></div></details>
+</section>
+<section id="gruppo-9"><h2>Mappe e percorsi</h2>
+<details id="mappe"><summary><span class="num">35</span><span>Preparare le mappe offline</span></summary><div class="scheda"><p class="dove">iPhone · Impostazioni › Mappe › Mappe offline · Watch › Impostazioni › Mappe offline</p>
+<p><strong>Scegli una zona.</strong> Sposta e ingrandisci la carta. Puoi centrarla con «Mostra la mia posizione» e sovrapporre i percorsi con «Mostra i miei allenamenti sulla mappa». Le zone chiare indicano la copertura già salvata sull’iPhone.</p>
+<p><strong>Scarica.</strong> Inquadra la zona desiderata e tocca «Scarica». L’iPhone prepara la mappa e la invia al Watch. Controlla l’avanzamento. Se la zona è troppo estesa o manca spazio, ingrandisci la carta per selezionare un’area più piccola.</p>
+<p><strong>Zone salvate.</strong> Controlla il nome, lo spazio e lo stato di ogni zona. «Solo sull’iPhone» indica che devi ancora inviarla all’orologio. «Invia al Watch» permette anche di ripetere un trasferimento interrotto.</p>
+<p><strong>Preparare le strade.</strong> Per una mappa precedente usa «Prepara navigazione offline» quando compare. Per calcolare itinerari senza rete aspetta «Navigazione pronta sul Watch». La cartina può essere consultabile mentre le vie sono ancora in arrivo.</p>
+<p><strong>Esplorare sul Watch.</strong> Apri una zona salvata, trascina la carta e gira la corona. Un doppio tocco permette di ingrandire il punto o tornare alla vista iniziale. Dall’elenco controlli anche lo spazio occupato.</p>
+<p><strong>Liberare spazio.</strong> «Rimuovi dal Watch» lascia la copia sull’iPhone. «Elimina» sull’iPhone riguarda le zone salvate interamente dentro l’inquadratura e le rimuove da entrambi. Prima di confermare controlla quali zone rientrano nella vista.</p>
+<p class="nota"><strong>Mappe dei GPX.</strong> Un elenco separato mostra nomi e spazio delle mappe legate alle tracce. Per gestirle apri le tracce dal Coach. «Fonti e attribuzioni» spiega l’origine delle carte, dei sentieri e delle quote.</p>
+<a class="perma" href="#mappe">Link a questa scheda</a></div></details>
+<details id="destinazione"><summary><span class="num">36</span><span>Scegliere una meta sul Watch</span></summary><div class="scheda"><p class="dove">Apple Watch · Allenamento senza guida GPX › minimappa › Scegli destinazione</p>
+<p><strong>Quando compare.</strong> Avvia Camminata, Corsa, Escursionismo o Ciclismo. Tocca la minimappa durante la registrazione e scegli «Scegli destinazione». Se manca la posizione corrente, attendi il GPS.</p>
+<p><strong>Quale carta si apre?</strong> Se ti trovi in una zona pronta per la navigazione, il Watch usa le strade e i sentieri salvati. Partenza e meta devono rientrare nella stessa zona. Senza una zona pronta, il Watch può chiedere un percorso a Mappe Apple se dispone di una connessione. Se la richiesta fallisce, tocca «Riprova».</p>
+<p><strong>Puntare il mirino.</strong> La croce resta al centro. Sposta la carta con un dito finché il punto che vuoi raggiungere si trova all’incrocio delle due linee. Gira la corona per ingrandire. Con un doppio tocco torni all’inquadratura iniziale.</p>
+<p><strong>Vai.</strong> Tocca «Vai» per fissare la destinazione. Segui il percorso viola, la distanza rimanente e la freccia con la distanza dalla prossima svolta. Se ti allontani dal percorso, il Watch può ricalcolare la strada.</p>
+<p><strong>Se manca un collegamento.</strong> «Nessun percorso per questo punto» indica che il Watch non ha trovato una via adatta. Puoi chiudere e scegliere un punto vicino a una strada o a un sentiero presente sulla carta.</p>
+<p><strong>Pausa e arrivo.</strong> Dopo una pausa la guida riparte con una nuova posizione. «Destinazione raggiunta» segnala l’arrivo. La X annulla la scelta o chiude la guida e ti riporta alla mappa della seduta.</p>
+<p class="nota"><strong>La meta resta sul Watch.</strong> La registrazione continua anche quando chiudi la guida. Nell’iPhone vicino puoi seguire i dati ordinari della diretta.</p>
+<a class="perma" href="#destinazione">Link a questa scheda</a></div></details>
+<details id="prepara-gpx"><summary><span class="num">37</span><span>Portare una traccia GPX sul Watch</span></summary><div class="scheda"><p class="dove">iPhone · Consiglio del Coach › Carica traccia da seguire</p>
+<p><strong>Che cosa serve.</strong> Un GPX è un file che descrive un percorso. Tocca «Carica file GPX». Puoi anche aprire il file ricevuto via AirDrop oppure tenerlo premuto in File, scegliere «Apri con», indicare Carica e selezionare «Traccia da seguire».</p>
+<p><strong>Anteprima.</strong> Controlla nome, partenza, linea arancione, distanza, dislivello in salita e profilo della quota. Se la traccia è interrotta, la guida si sospende nei tratti mancanti. Puoi annullare prima del salvataggio.</p>
+<p><strong>Scarica mappa.</strong> La traccia resta sull’iPhone fra le «Tracce caricate». Questa scelta lascia invariati gli allenamenti in Salute. La preparazione comprende la carta per 1 km e, quando disponibili, le vie per 5 km su ciascun lato del percorso.</p>
+<p><strong>Apri la riga salvata.</strong> Controlla bivi e incroci riconosciuti. Puoi cambiare vista della carta ed esplorare la quota con la lente e la fascia colorata. Se mancano dati per la guida, l’invio può tentare di recuperarli.</p>
+<p><strong>Invia al Watch.</strong> Tieni vicino l’orologio, segui la percentuale e aspetta «Pronta sul Watch». Il telefono può conservare più tracce. Il Watch ne tiene pronta una per volta. Controlla il nome prima di partire.</p>
+<p><strong>Rinominare.</strong> Scorri a sinistra sulla riga, scegli «Rinomina», modifica il nome e salva. Se la stessa traccia è sul Watch, il nuovo nome può raggiungerlo senza rispedire la cartografia.</p>
+<p class="nota"><strong>Dove viene eliminata?</strong> «Elimina» sull’iPhone toglie la copia locale e lascia il file originale e l’eventuale copia sul Watch. Sul Watch il cestino, prima della scelta dello sport, toglie traccia e relativa mappa solo dall’orologio.</p>
+<a class="perma" href="#prepara-gpx">Link a questa scheda</a></div></details>
+<details id="segui-gpx"><summary><span class="num">38</span><span>Seguire la traccia e rientrare</span></summary><div class="scheda"><p class="dove">Apple Watch · Allenamenti › Segui traccia GPX</p>
+<p><strong>Controlla il giro.</strong> Verifica nome, distanza e D+. Scegli Camminata, Corsa, Escursionismo o Ciclismo e avvia. La registrazione comprende anche il tratto che percorri per raggiungere la traccia.</p>
+<p><strong>Dall’inizio.</strong> Se la partenza è lontana, il Watch cerca una via per raggiungere il via originale. Può farti tornare indietro per imboccarlo nel verso corretto.</p>
+<p><strong>Dal punto più vicino.</strong> Il Watch cerca un ingresso raggiungibile sulle vie disponibili. Una volta entrato segui il verso del GPX fino al traguardo originale. Anche su un anello, il punto in cui sei entrato e il traguardo possono essere diversi.</p>
+<p><strong>Guida viola.</strong> Controlla la distanza e la prossima svolta. «Prosegui» indica che non restano svolte previste. Se manca una strada calcolabile, «In linea d’aria» indica soltanto la direzione della meta. La freccia da sola non garantisce un passaggio percorribile.</p>
+<p><strong>Spostare e ricentrare.</strong> Trascina la carta per esplorare, usa la corona per regolare lo zoom e tocca due volte per riprendere a seguire la posizione. Durante la pausa puoi consultare l’ultima indicazione. Alla ripresa attendi l’aggiornamento del GPS.</p>
+<p><strong>Chiudere e riaprire.</strong> La X chiude la guida temporanea. Sulla mappa grande puoi ritrovare «Partenza» o «Ingresso» durante l’avvicinamento. Se sei uscito dal percorso, usa «Traccia» per cercare una via di rientro.</p>
+<p class="nota"><strong>Se incroci due volte lo stesso punto.</strong> Il Watch cerca di conservare l’ordine dei tratti. Segui la direzione indicata anche se vedi un altro ramo vicino. La freccia arancione aiuta a imboccare il verso giusto appena raggiunto il percorso.</p>
+<a class="perma" href="#segui-gpx">Link a questa scheda</a></div></details>
+<details id="bivi"><summary><span class="num">39</span><span>Bivi, profilo e arrivo</span></summary><div class="scheda"><p class="dove">Apple Watch · Guida GPX in corso · iPhone › diretta</p>
+<p><strong>Leggere la carta.</strong> L’arancione indica la traccia da seguire. Il blu mostra il percorso registrato. Le frecce lungo il percorso aiutano a riconoscerne il verso. Il viola indica un collegamento temporaneo verso la partenza, l’ingresso o il rientro.</p>
+<p><strong>Quando arriva un bivio.</strong> L’orologio può mostrare un ingrandimento dell’incrocio riconosciuto. Tocca il disegno per chiuderlo. Se torni indietro e poi riprendi il verso corretto, puoi sentire di nuovo il segnale della stessa curva. Le carte possono essere incomplete e alcuni bivi possono mancare.</p>
+<p><strong>Capire gli avvisi.</strong> Verde per «Partenza raggiunta» o «Percorso ripreso». Rosso per «Sei fuori traccia», anche su una strada parallela riconosciuta. Arancione per «Direzione sbagliata. Inverti il senso». Una deviazione e un’inversione di marcia richiedono correzioni diverse.</p>
+<p><strong>Altimetria GPX.</strong> Dalla prima pagina dell’allenamento scorri verso il basso. Nel profilo, il blu indica il tratto già seguito e l’arancione quello che resta. Il verde mostra l’avvicinamento e le deviazioni riconosciute. Al rientro il profilo si raccorda alla quota della traccia.</p>
+<p><strong>La stessa uscita sul telefono.</strong> Nella diretta puoi seguire mappa e profilo mentre il Watch registra, compresi i tratti fuori dalla linea prevista. Dopo una pausa attendi nuove misure prima di leggere l’avanzamento.</p>
+<p><strong>Fine della traccia.</strong> Con «Continua a registrare» puoi proseguire, per esempio fino all’auto. Con «Termina e salva» concludi l’attività se hai raggiunto il tempo attivo minimo.</p>
+<p class="nota"><strong>Prima di partire senza rete.</strong> Controlla che la traccia sia pronta sull’orologio. La mappa visibile e le strade disponibili per calcolare il rientro possono coprire zone diverse.</p>
+<a class="perma" href="#bivi">Link a questa scheda</a></div></details>
+</section>
+<section id="gruppo-10"><h2>Widget e assistenza</h2>
+<details id="widget"><summary><span class="num">40</span><span>I widget dell’iPhone</span></summary><div class="scheda"><p class="dove">iPhone · Schermata Home o schermata di blocco › aggiungi widget › Carica</p>
+<p><strong>Aggiungere un grafico.</strong> Tieni premuto uno spazio libero della schermata Home, entra nella modifica dei widget e cerca Carica. Per i quattro grafici puoi scegliere un riquadro piccolo o medio. Puoi affiancare più misure.</p>
+<p><strong>Carica 24h.</strong> Segui le variazioni della Carica nell’ultima giornata. Toccando il riquadro arrivi allo Storico della Carica nella Home dell’app. Se avevi scelto 7 o 14 giorni, controlla il periodo selezionato. Puoi riportarlo a «24h».</p>
+<p><strong>Stress 24h.</strong> Il grafico mostra come è variata la stima di stress fisiologico. Toccandolo apri il dettaglio esteso della scheda Stress, con la curva e il confronto settimanale.</p>
+<p><strong>VFC 24h.</strong> Guarda le misure di variabilità dei battiti nell’arco della giornata. Al tocco si apre la scheda «VFC notturna». La finestra del widget comprende anche letture diurne.</p>
+<p><strong>Recupero 7 giorni.</strong> Segui la variazione del tempo di recupero durante la settimana. Il tocco apre la scheda estesa «Tempo di recupero». Le fasce segnalano gli allenamenti.</p>
+<p><strong>Sulla schermata di blocco.</strong> Nel riquadro rettangolare compatibile puoi aggiungere «Carica 24h». Se non trovi le altre tre curve, cercale nella schermata Home.</p>
+<p class="nota"><strong>Se due numeri differiscono.</strong> Guarda l’orario dell’ultimo dato disponibile. I riquadri e l’app possono aggiornarsi in momenti diversi. Tocca il widget per verificare la misura dentro Carica.</p>
+<a class="perma" href="#widget">Link a questa scheda</a></div></details>
+<details id="quadrante"><summary><span class="num">41</span><span>Il quadrante dell’Apple Watch</span></summary><div class="scheda"><p class="dove">Apple Watch · Tieni premuto il quadrante › Modifica › Complicazioni</p>
+<p><strong>Scegli lo spazio.</strong> Le «complicazioni» sono i piccoli riquadri sul quadrante. Toccane uno e usa la corona per scegliere una misura di Carica. Le opzioni dipendono dalla forma dello spazio e dal quadrante scelto.</p>
+<p><strong>Grafici rettangolari.</strong> Puoi scegliere Carica 24h, Stress 24h, VFC 24h o Recupero 7 giorni. Tocca il riquadro per aprire il grafico corrispondente a tutto schermo sul Watch.</p>
+<p><strong>Cerchi e angoli.</strong> Le cinque scelte sono Carica, Stress, VFC, Prontezza e Tempo di recupero. Usale per leggere una cifra senza aprire l’app. Dal cerchio o dall’angolo, il tocco apre il relativo dettaglio.</p>
+<p><strong>VFC nell’angolo.</strong> Il numero mostra l’ultima misura disponibile. Puoi leggere anche gli estremi delle 24 ore quando presenti. Se l’ultima misura è più vecchia della finestra del grafico, può esserci una cifra senza punti recenti.</p>
+<p><strong>Prontezza e recupero.</strong> Un tocco su Prontezza apre il cerchio del risveglio. Tempo di recupero indica quanto resta e apre la curva settimanale. Quando il conto termina puoi vedere zero.</p>
+<p><strong>Aggiornamento.</strong> Aprendo Carica sul Watch, l’orologio chiede i dati all’iPhone. Può mostrare prima l’ultima lettura salvata e poi quella aggiornata. Un trattino indica che manca il dato.</p>
+<p class="nota"><strong>Un tocco per tornare allo sport.</strong> Se stai registrando, anche in pausa, toccare un riquadro di Carica ti riporta all’ultima pagina della seduta. A registrazione conclusa tornano disponibili i collegamenti alle singole misure.</p>
+<a class="perma" href="#quadrante">Link a questa scheda</a></div></details>
+<details id="assistenza"><summary><span class="num">42</span><span>Aiuto, privacy e dati</span></summary><div class="scheda"><p class="dove">iPhone · Impostazioni › Aiuto e assistenza, Privacy e consenso, Informazioni</p>
+<p><strong>Solo messaggio.</strong> Apri «Contatta lo sviluppatore» e scegli «Solo messaggio» per segnalare un problema o suggerire una funzione senza allegare dati sanitari. Se Mail non è configurata, Carica può copiare l’indirizzo per usarlo con un’altra app.</p>
+<p><strong>Diagnosi facoltativa.</strong> Per indagare una lettura anomala, apri la spiegazione, leggi cosa verrebbe incluso e dai il consenso separato se vuoi procedere. «Prepara la diagnosi cifrata» raccoglie informazioni degli ultimi 28 giorni, comprese misure personali e dati sugli allenamenti. Sono esclusi nome, data di nascita e percorsi.</p>
+<p><strong>Decidi tu quando inviare.</strong> Puoi modificare il messaggio, togliere l’allegato o annullare. Se manca Mail, «Condividi l’allegato» permette di scegliere un altro servizio. Controlla destinatario e allegati prima di inviare.</p>
+<p><strong>Privacy e consenso.</strong> Rileggi condizioni e informativa. Controlla data e versione del consenso dato. Dopo un cambio di telefono potrebbe essere necessario accettare di nuovo e attendere la rilettura dei dati ancora presenti in Salute.</p>
+<p><strong>Revoca e cancellazione.</strong> «Revoca il consenso e cancella i dati di Carica» apre una conferma. «Revoca e cancella» è irreversibile. Tieni il Watch raggiungibile e attendi l’esito. Gli allenamenti e i dati in Salute restano. I permessi di Salute si gestiscono separatamente.</p>
+<p class="nota"><strong>Quale versione stai usando?</strong> Sull’iPhone cerca «Informazioni › Versione» in fondo alle Impostazioni. Sul Watch controlla in fondo alle sue Impostazioni. Quando scrivi all’assistenza indica la versione e la schermata in cui hai incontrato il problema.</p>
+<a class="perma" href="#assistenza">Link a questa scheda</a></div></details>
+</section>
+</main></div>
+<footer><div class="foot"><strong>Carica 1.0.970 · 16.12.2026</strong><a href="https://carica-app.github.io/privacy/?lang=it">Informativa sulla privacy</a><a href="#inizio">Torna in alto ↑</a></div>
+<p>Le funzioni disponibili dipendono dalla versione installata, dallo sport, dai permessi e dalle misure raccolte. Alcune novità possono essere ancora in prova. Carica offre stime per il benessere e lo sport. Non fornisce diagnosi.</p></footer></div>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), q=el('cerca'), menu=el('menu'), tip=el('consigli'), more=el('apri');
+const cards=Array.from(document.querySelectorAll('details')), groups=Array.from(document.querySelectorAll('main section'));
+const nav=Array.from(document.querySelectorAll('nav a'));
+const normal=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const index=cards.map(card=>({card,lines:Array.from(card.querySelectorAll('p:not(.dove)')),text:normal(card.textContent+' '+card.parentNode.querySelector('h2').textContent)}));
+let tips=false, visible=cards, printing=null;
+function panel(open){el('indice').classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}
+function update(){more.textContent=visible.every(c=>c.open)?'Chiudi tutte':'Apri tutte';more.hidden=!visible.length}
+function highlight(node,words){
+ const children=Array.from(node.querySelectorAll('mark'));
+ for(const m of children)m.replaceWith(m.textContent);
+ if(!words.length)return;
+ node.normalize();
+ const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT), texts=[];
+ while(walker.nextNode())texts.push(walker.currentNode);
+ for(const t of texts){
+  const parts=t.data.split(/([\p{L}\p{N}]+)/gu);
+  if(parts.length<2)continue;
+  const frag=document.createDocumentFragment();
+  for(const s of parts){
+   if(words.some(w=>normal(s).includes(w))){
+    const tag=document.createElement('mark');tag.textContent=s;frag.append(tag);
+   }else frag.append(s);
+  }
+  t.replaceWith(frag);
+ }
+}
+function filter(){
+ const words=normal(q.value).split(' ').filter(Boolean);
+ const matches=s=>words.every(w=>s.includes(w));
+ for(const {card,lines,text} of index){
+  const found=matches(text);
+  card.hidden=!found;
+  for(const p of lines)p.hidden=tips&&!p.classList.contains('nota');
+  if(tips&&found&&words.length)card.hidden=!matches(normal(card.querySelector('summary').textContent+' '+card.querySelector('.nota')?.textContent));
+  card.open=!card.hidden&&(tips||words.length>0);
+  if(!card.hidden)highlight(card,words);
+ }
+ const score=c=>!words.length?0:words.reduce((n,w)=>n+(normal(c.querySelector('summary').textContent).includes(w)?5:normal(c.querySelector('strong')?.textContent||'').includes(w)?2:0),0);
+ const order=new Map(cards.map(c=>[c,score(c)]));
+ const rank=g=>Math.max(0,...Array.from(g.querySelectorAll('details:not([hidden])'),c=>order.get(c)));
+ for(const card of cards.slice().sort((a,b)=>order.get(b)-order.get(a)))card.parentNode.append(card);
+ for(const g of groups.slice().sort((a,b)=>rank(b)-rank(a)))g.parentNode.append(g);
+ visible=cards.filter(c=>!c.hidden);
+ groups.forEach((g,i)=>{const count=g.querySelectorAll('details:not([hidden])').length;g.hidden=!count;nav[i].hidden=!count;nav[i].querySelector('span').textContent=count});
+ el('totale').textContent=visible.length+(visible.length===1?' scheda':' schede')+(tips?' · In breve':'');
+ el('empty').hidden=visible.length!==0;
+ tip.setAttribute('aria-pressed',String(tips));update();active();
+}
+function active(){const shown=Array.from(document.querySelectorAll('main section:not([hidden])'));const near=shown.filter(g=>g.getBoundingClientRect().top<=170).pop()||shown[0];nav.forEach((a,i)=>a.classList.toggle('active',groups[i]===near))}
+function go(){
+ panel(false);
+ const target=el(location.hash.slice(1));
+ if(!target)return;
+ if(target.tagName==='DETAILS'||target===el('inizio')){
+  if(q.value||tips){q.value='';tips=false;filter()}
+  if(target.tagName==='DETAILS')target.open=true;
+ }
+ requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+function first(){panel(false);if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);filter();window.scrollBy(0,document.querySelector('.hero').getBoundingClientRect().bottom)}
+q.addEventListener('input',first);
+tip.onclick=()=>{tips=!tips;first()};
+el('reset').onclick=()=>{q.value='';tips=false;first();q.focus()};
+menu.onclick=()=>panel(!el('indice').classList.contains('open'));
+more.onclick=()=>{const open=!visible.every(c=>c.open);visible.forEach(c=>c.open=open);update()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')panel(false)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){panel(false);if(a.hash===location.hash)go()}else if(!e.target.closest('aside,#menu'))panel(false)});
+cards.forEach(c=>c.addEventListener('toggle',update));
+window.addEventListener('hashchange',go);window.addEventListener('scroll',active,{passive:true});
+el('stampa').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>{printing=cards.map(c=>c.open);visible.forEach(c=>c.open=true)});
+window.addEventListener('afterprint',()=>{if(printing)cards.forEach((c,i)=>c.open=printing[i]);printing=null});
+document.documentElement.classList.add('js');filter();go();
+if(location.protocol==='https:'){
+ const revision=document.querySelector('meta[name=carica-revisione]').content;
+ let checking=false;
+ async function check(){
+  if(document.hidden||checking||printing)return;
+  checking=true;
+  try{
+   const result=await fetch(location.pathname,{cache:'no-cache',credentials:'omit'});
+   if(!result.ok)return;
+   const newest=(await result.text()).match(/<meta name="carica-revisione" content="([a-f0-9]{16})">/);
+   if(newest&&newest[1]!==revision)location.reload();
+  }catch{}finally{checking=false}
+ }
+ document.addEventListener('visibilitychange',check);
+ setInterval(check,60000);
+}
+</script>
+</body></html>
