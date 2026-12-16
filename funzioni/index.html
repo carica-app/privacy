@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="carica-build" content="970">
-<meta name="carica-revisione" content="39f3f42a53d84d75">
+<meta name="carica-revisione" content="d2de7d83b84af346">
 <meta name="description" content="Come usare Carica su iPhone e Apple Watch. Cerca una misura, un gesto, uno sport o un comando della mappa.">
 <title>Carica · Guida alle funzioni</title>
 <style>
@@ -15,27 +15,31 @@ body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.6 -apple-syst
 a{color:var(--accent);text-underline-offset:3px}button,input{font:inherit;color:inherit}
 button{border:none;background:none;cursor:pointer;padding:0}button:hover,a:hover{text-decoration:underline}
 a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.wrap{width:min(1120px,91%);margin:auto}header,.brand,.controls,.byline,.toolbar,.foot,.search{display:flex;align-items:center}
-header{height:78px;justify-content:space-between}.brand{gap:12px;font-weight:760;text-decoration:none;color:var(--ink);font-size:23px;letter-spacing:-.7px}
-.logo{display:grid;place-items:center;background:conic-gradient(#952088,#ed2011 13%,#ffa018 27%,#60d340 65%,#8cd7f1 97%,#edf0f3 97%);border-radius:50%;width:41px;height:41px}
+.wrap{width:min(1120px,91%);margin:auto}header,.brand,.controls,.toolbar,.foot,.search,.rapidi{display:flex;align-items:center}
+.brand{gap:14px;text-decoration:none;color:white}.brand:hover{text-decoration:none}
+.logo{display:grid;place-items:center;background:conic-gradient(#952088,#ed2011 13%,#ffa018 27%,#60d340 65%,#8cd7f1 97%,#edf0f3 97%);border-radius:50%;width:41px;height:41px;flex-shrink:0}
 .logo:before{content:"70";color:#358531;background:white;width:32px;height:32px;border-radius:50%;font:600 16px/32px -apple-system,Arial;text-align:center}
-.byline{gap:20px;font-size:14px;color:var(--soft)}.byline button{display:inline-flex;gap:7px;align-items:center;font-weight:600;color:var(--accent)}
-.hero{background:#102e50;position:relative;overflow:hidden;border-radius:26px;padding:40px 46px 42px;color:white;isolation:isolate}
-.hero svg{position:absolute;height:100%;max-width:48%;right:0;top:0;z-index:-1;opacity:.98}
-.kicker,.label{font-size:12px;line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:1.65px}.kicker{color:#8ce4d0}
-h1{font-size:clamp(36px,4.6vw,58px);letter-spacing:-.046em;line-height:1.05;margin:14px 0 16px}.hero p{margin:0;max-width:min(535px,53%);line-height:1.48;color:#e3effe;font-size:18px}
-.controls{position:sticky;top:0;z-index:3;gap:12px;padding:18px 0;background:var(--paper)}
+.hero{background:#102e50;position:relative;overflow:hidden;border-radius:20px;padding:23px 26px;color:white;isolation:isolate;gap:18px;margin-top:16px}
+.hero>svg{position:absolute;height:165%;right:0;top:-28%;z-index:-1;opacity:.4}
+.hero :focus-visible{outline-color:#a2ffeb}
+.kicker,.label{font-size:12px;line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:1.65px}.kicker{color:#8ce4d0;display:block;margin-bottom:3px}
+h1{font-size:clamp(25px,2.7vw,34px);letter-spacing:-.04em;line-height:1.12;margin:0}
+.rapidi{margin-left:auto;gap:8px}.rapidi a,#stampa{font-size:15px;font-weight:620;min-height:44px;color:white;align-items:center;justify-content:center;gap:7px}
+.rapidi a{display:flex;text-decoration:none;border:1px solid #7998b6;background:#163b60;border-radius:12px;padding:6px 13px}
+.rapidi a:after{content:"↘";color:#8ce4d0}.rapidi a:hover,.rapidi a:focus-visible{background:#245683;border-color:#8ce4d0}
+#stampa{min-width:40px}
+.controls{position:sticky;top:0;z-index:3;gap:12px;padding:14px 0;background:var(--paper)}
 .search{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);color:var(--soft)}
 .search svg{margin-left:19px;flex-shrink:0}.search input{padding:14px 12px;width:100%;border:0;background:none;min-width:0;color:var(--ink);outline:0}.search:focus-within{box-shadow:0 0 0 2px var(--focus)}
 ::placeholder{color:var(--soft);opacity:1}.pill{background:var(--surface);padding:14px 19px;border-radius:16px;border:1px solid var(--line);font-size:16px;font-weight:620;white-space:nowrap;box-shadow:var(--shadow)}
 .pill[aria-pressed=true]{background:var(--pale);color:var(--accent);border-color:var(--accent)}
-#menu{display:none}.layout{display:grid;grid-template-columns:258px minmax(0,1fr);gap:56px;align-items:start;padding:19px 0 62px}
+#menu{display:none}.layout{display:grid;grid-template-columns:258px minmax(0,1fr);gap:56px;align-items:start;padding:5px 0 62px}
 aside{position:sticky;top:105px;max-height:calc(100vh - 118px);overflow:auto;padding:5px}
 .label{color:var(--soft);margin:3px 12px 15px}
 nav a,.back{display:flex;align-items:center;justify-content:space-between;color:var(--ink);font-weight:550;font-size:15px;text-decoration:none;border-radius:10px;padding:10px 12px;margin-bottom:2px}
 nav a:hover,nav a.active{background:var(--pale);text-decoration:none;color:var(--accent)}nav a span{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
 .back{color:var(--accent);border-top:1px solid var(--line);border-radius:0;margin-top:12px;padding-top:16px}
-.toolbar{justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);margin-bottom:18px}
+.toolbar{justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);margin-bottom:10px}
 .toolbar button,#reset{color:var(--accent);font-weight:600;min-height:36px}
 h2{font-size:29px;letter-spacing:-.035em;line-height:1.2;margin:0 0 15px}section{margin-bottom:42px}
 details{border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0 0 10px;background:var(--surface);overflow-wrap:anywhere}
@@ -50,33 +54,52 @@ mark{background:#ffdf80;color:#14243d;border-radius:3px}
 footer{padding:24px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .foot{justify-content:space-between;gap:18px;flex-wrap:wrap}.foot a{font-weight:600}footer p{max-width:820px}
 [hidden]{display:none!important}.onlyjs{display:none}.js .onlyjs{display:flex}.js #reset{display:inline-block}
-@media(max-width:980px){.hero svg{right:-70px;opacity:.6}.layout{gap:24px;grid-template-columns:218px minmax(0,1fr)}.hero{padding:34px}.hero p{max-width:65%}}
+@media(max-width:1040px){
+.layout{gap:24px;grid-template-columns:218px minmax(0,1fr)}.hero{padding:16px;gap:10px}.brand{gap:10px}
+#stampa span{display:none}.rapidi{gap:6px}.rapidi a{font-size:14px;gap:4px;padding:5px 9px}
+}
 @media(max-width:760px){
-html{scroll-padding-top:136px}body{font-size:16px}.wrap{width:92%}header{height:67px}.brand{font-size:21px;gap:8px}.byline{font-size:13px;gap:12px}.byline svg{display:none}.hero{padding:26px 23px;border-radius:20px}.hero p{font-size:16px;max-width:93%}.hero svg{opacity:.17;right:-80px;max-width:110%}
-h1{font-size:clamp(33px,8.5vw,47px)}.kicker{font-size:11px}.controls{gap:9px;flex-wrap:wrap;padding:12px 0}
+html{scroll-padding-top:124px}body{font-size:16px}.wrap{width:92%}.hero{flex-wrap:wrap;padding:12px;border-radius:16px;margin-top:10px;gap:9px}.hero>svg{opacity:.25;right:-55px}
+h1{font-size:clamp(18px,5.4vw,25px)}.kicker{font-size:10px;letter-spacing:1.25px}.brand{gap:9px}
+#stampa{margin-left:auto}.rapidi{order:1;width:100%}.rapidi a{flex:1;padding:4px;min-height:40px;font-size:14px;gap:3px;border-radius:9px}
+.controls{gap:7px;flex-wrap:wrap;padding:9px 0}
 .search{flex:1 0 100%;border-radius:12px}.search input{font-size:16px;padding:10px}.search svg{margin-left:13px}
 .pill{padding:8px 11px;font-size:14px;min-height:42px;flex:1;border-radius:12px}.js #menu{display:block}
-.layout{display:block;padding:7px 0 15px}.js aside{display:none}.js aside.open{display:block;position:sticky;top:121px;z-index:2;max-height:calc(100dvh - 145px);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:14px;background:var(--surface)}aside{position:static;max-height:none;margin-bottom:16px}
-.label,.js aside .back{display:none}.toolbar{margin-bottom:13px;font-size:13px}h2{font-size:25px}summary{font-size:17px;gap:12px;padding:16px 14px}.scheda{padding:0 16px 15px}.num{font-size:12px}.dove{font-size:14px}p.nota{font-size:15px}section{margin-bottom:30px}
+.layout{display:flex;flex-direction:column;gap:0;padding:0 0 15px}.layout>*{width:100%}.js aside{display:none}.js aside.open{display:block;position:sticky;top:113px;z-index:2;max-height:calc(100dvh - 125px);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:14px;background:var(--surface)}aside{position:static;max-height:none;margin-bottom:16px}
+html:not(.js) aside{order:1}.label,.js aside .back{display:none}.toolbar{margin-bottom:5px;font-size:13px}h2{font-size:24px;margin-bottom:10px}summary{font-size:17px;gap:12px;padding:13px 14px}.scheda{padding:0 16px 15px}.num{font-size:12px}.scheda .dove{font-size:14px;padding-bottom:10px;margin-bottom:10px}p.nota{font-size:15px}section{margin-bottom:30px}
 }
-@media(max-width:390px){.byline span{display:none}.hero p{max-width:100%}.hero{padding:23px 18px}.pill{font-size:13px}}
-@media print{body{color:black;background:white;font-size:11pt}.controls,.byline,.perma,.hero svg,aside,.toolbar,.num,summary:after,#empty{display:none!important}.hero{padding:0;background:white;color:black}.hero p,.kicker,.dove,details[open] summary,p.nota{color:#234}h1{font-size:26pt}h2{font-size:19pt;break-after:avoid}.layout{display:block}.wrap{width:100%}details,details[open]{box-shadow:none;border:0}summary{font-size:15pt;padding:10px 0;break-after:avoid}.scheda{padding:0}p{break-inside:avoid}mark{background:none}section{margin:0}}
+@media(max-width:390px){.pill,.rapidi a{font-size:13px}.rapidi{gap:4px}.rapidi a:after{display:none}.hero{padding:9px}}
+@media(max-height:500px){
+.hero{margin-top:5px;padding:7px 10px;gap:5px}.controls{padding:6px 0}.toolbar{margin-bottom:3px}h2{margin-bottom:8px}
+.scheda .dove{margin-bottom:8px;padding-bottom:8px}
+}
+@media(min-width:550px) and (max-width:760px) and (max-height:430px){
+html{scroll-padding-top:68px}.hero{flex-wrap:nowrap}.brand{gap:7px;flex-shrink:0}h1{font-size:18px}.kicker{font-size:9px}
+.rapidi{order:0;width:auto;gap:4px}.rapidi a{font-size:13px;padding:5px 7px}.rapidi a:after{display:none}#stampa{margin-left:0}
+.search{flex:1}.pill{flex:0;font-size:13px}.js aside.open{top:60px;max-height:calc(100dvh - 68px)}
+}
+@media(max-height:360px){
+.toolbar{margin-bottom:0}.toolbar button{min-height:32px}h2{font-size:21px;margin-bottom:5px}
+summary{padding-top:10px;padding-bottom:10px}
+}
+@media print{body{color:black;background:white;font-size:11pt}.controls,#stampa,.rapidi,.logo,.perma,.hero svg,aside,.toolbar,.num,summary:after,#empty{display:none!important}.hero{padding:0;background:white;color:black}.brand,.kicker,.dove,details[open] summary,p.nota{color:#234}h1{font-size:26pt}h2{font-size:19pt;break-after:avoid}.layout{display:block}.wrap{width:100%}details,details[open]{box-shadow:none;border:0}summary{font-size:15pt;padding:10px 0;break-after:avoid}.scheda{padding:0}p{break-inside:avoid}mark{background:none}section{margin:0}}
 </style>
 </head>
 <body id="inizio">
 <div class="wrap">
-<header><a href="#inizio" class="brand"><span class="logo" aria-hidden="true"></span>Carica</a>
-<div class="byline"><span>iPhone e Apple Watch</span><button class="onlyjs" id="stampa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z"/></svg>Stampa</button></div></header>
-<div class="hero">
+<header class="hero">
 <svg viewBox="0 0 500 240" fill="none" aria-hidden="true">
 <defs><path id="curva" d="M-65 228 Q15 96 87 136 T214 66 T355 45 T570 -27"/>
 <linearGradient id="percorso"><stop stop-color="#6db7ff"/><stop offset=".54" stop-color="#67e5c4"/><stop offset="1" stop-color="#e6ff85"/></linearGradient></defs>
 <g stroke="#77c2ff" opacity=".21"><use href="#curva" y="-84"/><use href="#curva" y="-65"/><use href="#curva" y="-47"/><use href="#curva" y="-30"/><use href="#curva" y="-15"/><use href="#curva"/><use href="#curva" y="15"/><use href="#curva" y="30"/><use href="#curva" y="47"/><use href="#curva" y="65"/><use href="#curva" y="84"/><use href="#curva" y="105"/><use href="#curva" y="129"/><use href="#curva" y="156"/><use href="#curva" y="186"/></g>
 <path d="M38 211C69 160 105 205 149 155S197 110 247 129S287 41 350 57S401 114 461 44" stroke="url(#percorso)" stroke-width="5" stroke-linecap="round"/>
 <g fill="#102e50" stroke-width="4"><circle cx="38" cy="211" r="6" stroke="#6db7ff"/><circle cx="247" cy="129" r="6" stroke="#67e5c4"/><circle cx="461" cy="44" r="7" stroke="#e6ff85"/></g><circle cx="461" cy="44" r="16" stroke="#e6ff85" opacity=".5"/></svg>
-<div class="kicker">Guida alle funzioni</div><h1>Come usare Carica</h1>
-<p>Dal primo risveglio al rientro da un’escursione. Trova i comandi, leggi i grafici e scopri i gesti meno evidenti.</p>
+<a href="#inizio" class="brand"><span class="logo" aria-hidden="true"></span><h1><span class="kicker">Guida alle funzioni</span>Come usare Carica</h1></a>
+<div class="rapidi" role="navigation" aria-label="Vai alla scheda">
+<a href="#carica">Carica</a><a href="#sonno">Sonno</a><a href="#sport">Sport</a><a href="#mappe">Mappe</a>
 </div>
+<button class="onlyjs" id="stampa" aria-label="Stampa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z"/></svg><span>Stampa</span></button>
+</header>
 <div class="controls onlyjs"><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="cerca" type="search" aria-label="Cerca in tutta la guida" placeholder="Cerca una funzione…" autocomplete="off"></label>
 <button id="menu" class="pill" aria-expanded="false" aria-controls="indice">Indice</button>
 <button id="consigli" class="pill" aria-pressed="false">Consigli e scorciatoie</button></div>
@@ -94,7 +117,7 @@ h1{font-size:clamp(33px,8.5vw,47px)}.kicker{font-size:11px}.controls{gap:9px;fle
 <main><div class="toolbar onlyjs"><span id="totale" role="status">42 schede</span><button id="apri">Apri tutte</button></div>
 <div id="empty" hidden><h2>Nessuna scheda trovata</h2><p>Prova una parola più breve o cerca in tutta la guida.</p><button id="reset">Rivedi tutte le schede</button></div>
 <section id="gruppo-1"><h2>Primi passi</h2>
-<details id="avvio"><summary><span class="num">01</span><span>Il primo avvio</span></summary><div class="scheda"><p class="dove">iPhone e Apple Watch · Prima apertura di Carica</p>
+<details id="avvio" open><summary><span class="num">01</span><span>Il primo avvio</span></summary><div class="scheda"><p class="dove">iPhone e Apple Watch · Prima apertura di Carica</p>
 <p><strong>Consenso e condizioni.</strong> Apri le condizioni e l’informativa sulla privacy. Con «Accetta e continua» autorizzi Carica a elaborare i dati. Se le condizioni cambiano, puoi rileggerle. Accettare la nuova versione conserva lo storico.</p>
 <p><strong>Nome facoltativo.</strong> Puoi continuare senza scrivere il nome. Potrai aggiungerlo in seguito nel Profilo. Nella Home, il cerchio con «?» prende il posto dell’iniziale.</p>
 <p><strong>Accesso a Salute.</strong> Scegli «Richiedi accesso ai dati Salute». Carica legge i dati disponibili per ricostruire le tue giornate. Chiede di scrivere in Salute quando scegli una funzione che ne ha bisogno, per esempio registrare una notte mancante.</p>
@@ -521,7 +544,7 @@ function filter(){
   card.hidden=!found;
   for(const p of lines)p.hidden=tips&&!p.classList.contains('nota');
   if(tips&&found&&words.length)card.hidden=!matches(normal(card.querySelector('summary').textContent+' '+card.querySelector('.nota')?.textContent));
-  card.open=!card.hidden&&(tips||words.length>0);
+  card.open=!card.hidden&&(tips||words.length>0||card===cards[0]);
   if(!card.hidden)highlight(card,words);
  }
  const score=c=>!words.length?0:words.reduce((n,w)=>n+(normal(c.querySelector('summary').textContent).includes(w)?5:normal(c.querySelector('strong')?.textContent||'').includes(w)?2:0),0);
