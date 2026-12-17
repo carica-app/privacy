@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="carica-build" content="970">
-<meta name="carica-revisione" content="3e997195d3d9327d">
+<meta name="carica-revisione" content="378223429cb7d9ca">
 <meta name="description" content="Come usare Carica su iPhone e Apple Watch. Cerca una misura, un gesto, uno sport o un comando della mappa.">
 <title>Carica · Guida alle funzioni</title>
 <style>
@@ -267,7 +267,7 @@ summary{padding-top:10px;padding-bottom:10px}
 <main><div class="toolbar"><a href="#novita" class="novita-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3"/></svg>Novità</a><span id="totale" role="status">42 schede</span><button class="onlyjs" id="apri">Apri tutte</button></div>
 <div id="empty" hidden><h2>Nessuna scheda trovata</h2><p>Prova una parola più breve o cerca in tutta la guida.</p><button id="reset">Rivedi tutte le schede</button></div>
 <section id="gruppo-1"><h2>Primi passi</h2>
-<details id="avvio" open><summary><span class="num">01</span><span>Il primo avvio</span></summary><div class="scheda"><p class="dove">iPhone e Apple Watch · Prima apertura di Carica</p>
+<details id="avvio"><summary><span class="num">01</span><span>Il primo avvio</span></summary><div class="scheda"><p class="dove">iPhone e Apple Watch · Prima apertura di Carica</p>
 <p><strong>Consenso e condizioni.</strong> Apri le condizioni e l’informativa sulla privacy. Con «Accetta e continua» autorizzi Carica a elaborare i dati. Se le condizioni cambiano, puoi rileggerle. Accettare la nuova versione conserva lo storico.</p>
 <p><strong>Nome facoltativo.</strong> Puoi continuare senza scrivere il nome. Potrai aggiungerlo in seguito nel Profilo. Nella Home, il cerchio con «?» prende il posto dell’iniziale.</p>
 <p><strong>Accesso a Salute.</strong> Scegli «Richiedi accesso ai dati Salute». Carica legge i dati disponibili per ricostruire le tue giornate. Chiede di scrivere in Salute quando scegli una funzione che ne ha bisogno, per esempio registrare una notte mancante.</p>
@@ -715,7 +715,9 @@ function filter(){
   card.hidden=!found;
   for(const p of lines)p.hidden=tips&&!p.classList.contains('nota');
   if(tips&&found&&words.length)card.hidden=!matches(normal(card.querySelector('summary').textContent+' '+card.querySelector('.nota')?.textContent));
-  card.open=!card.hidden&&(tips||words.length>0||card===cards[0]);
+  // La prima scheda si apre dal titolo o da un comando di apertura.
+  const cercaApribile=words.length>0&&card.id!=='avvio';
+  card.open=!card.hidden&&(tips||cercaApribile);
   if(!card.hidden)highlight(card,words);
  }
  const score=c=>!words.length?0:words.reduce((n,w)=>n+(normal(c.querySelector('summary').textContent).includes(w)?5:normal(c.querySelector('strong')?.textContent||'').includes(w)?2:0),0);
